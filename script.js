@@ -1,70 +1,83 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
-    // ==========================================
-    // 1. DYNAMIC YEAR (Footer)
-    // ==========================================
     const yearSpan = document.getElementById('year');
-    if(yearSpan) yearSpan.textContent = new Date().getFullYear();
+    if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
-    // ==========================================
-    // 2. MOBILE MENU TOGGLE
-    // ==========================================
+    // Mobile Navigation Toggle
     const menuToggle = document.getElementById('menuToggle');
-    const nav = document.getElementById('nav');
-    
-    if(menuToggle && nav) {
+    const mobileNav = document.getElementById('mobileNav');
+
+    if (menuToggle && mobileNav) {
         menuToggle.addEventListener('click', () => {
-            nav.classList.toggle('active');
+            const isHidden = mobileNav.hasAttribute('hidden');
+            if (isHidden) {
+                mobileNav.removeAttribute('hidden');
+                menuToggle.setAttribute('aria-expanded', 'true');
+            } else {
+                mobileNav.setAttribute('hidden', '');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.setAttribute('hidden', '');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            });
         });
     }
 
-    // ==========================================
-    // 3. THEME TOGGLE (Fixed: Uses data-theme)
-    // ==========================================
-    // This connects to the CSS [data-theme="light"] logic
+    // Theme Toggle
     const themeToggle = document.getElementById('themeToggle');
-    const html = document.documentElement; // Targets the <html> tag
-    
-    // Check saved preference on load
+    const html = document.documentElement;
+
+    function syncThemeUI() {
+        const isLight = html.getAttribute('data-theme') === 'light';
+        if (themeToggle) {
+            themeToggle.textContent = isLight ? 'Dark' : 'Light';
+            themeToggle.setAttribute('aria-pressed', String(isLight));
+        }
+    }
+
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'light') {
         html.setAttribute('data-theme', 'light');
     } else {
-        html.removeAttribute('data-theme'); // Default is Dark
+        html.removeAttribute('data-theme');
     }
+    syncThemeUI();
 
-    if(themeToggle) {
+    if (themeToggle) {
         themeToggle.addEventListener('click', () => {
-            // If currently light, switch to dark
             if (html.getAttribute('data-theme') === 'light') {
                 html.removeAttribute('data-theme');
                 localStorage.setItem('theme', 'dark');
-            } 
-            // If currently dark, switch to light
-            else {
+            } else {
                 html.setAttribute('data-theme', 'light');
                 localStorage.setItem('theme', 'light');
             }
+            syncThemeUI();
         });
     }
 
-    // ==========================================
-    // 4. PROJECT FILTERING
-    // ==========================================
+    // Project Filtering
     const filterBtns = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
 
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
+            filterBtns.forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-pressed', 'false');
+            });
             btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
 
             const filterValue = btn.getAttribute('data-filter');
 
             projectCards.forEach(card => {
-                const tags = card.getAttribute('data-tags');
-                if (filterValue === 'all' || tags.includes(filterValue)) {
-                    card.style.display = 'flex'; // Use flex to keep layout
+                const tags = card.getAttribute('data-tags') || '';
+                if (filterValue === 'all' || tags.split(/\s+/).includes(filterValue)) {
+                    card.style.display = 'flex';
                 } else {
                     card.style.display = 'none';
                 }
@@ -72,28 +85,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // ==========================================
-    // 5. FIX EMAIL BUTTON (Smooth Scroll)
-    // ==========================================
-    const emailButton = document.querySelector('a[href^="mailto:"]');
+    // Smooth Scroll to Contact
+    const contactTriggers = document.querySelectorAll('a[href="#contact"]');
     const contactSection = document.getElementById('contact');
     const firstInput = document.getElementById('name');
 
-    if (emailButton && contactSection) {
-        emailButton.addEventListener('click', (e) => {
-            e.preventDefault(); // Stop opening mail app
-            contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            
-            // Focus on input
-            if (firstInput) {
-                setTimeout(() => { firstInput.focus(); }, 800);
-            }
+    if (contactSection) {
+        contactTriggers.forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                if (firstInput && trigger.classList.contains('btn-outline')) {
+                    setTimeout(() => firstInput.focus(), 500);
+                }
+            });
         });
     }
 
-    // ==========================================
-    // 6. INTERNATIONALIZATION (German/English)
-    // ==========================================
+    // EN / DE Translations
     const langToggle = document.getElementById('langToggle');
     const translatableElements = document.querySelectorAll('[data-i18n]');
 
@@ -103,11 +110,18 @@ document.addEventListener('DOMContentLoaded', () => {
             nav_skills: "Skills",
             nav_edu: "Education",
             nav_contact: "Contact",
+            hero_status: "Open to Software & Frontend Roles",
             hero_hi: "Hi, I'm",
-            hero_desc_html: `Motivated Frontend Developer transitioning to **Full Stack**. Strong foundation in HTML, CSS and JavaScript — currently expanding into the <strong>MERN Stack</strong> (MongoDB, Express, React, Node) to build scalable, production-ready applications.`,
+            hero_desc_html: `Frontend &amp; Full-Stack Developer pursuing <strong>B.Tech CSE</strong> at SRMIST, Delhi NCR. I build responsive web apps with <strong>React</strong>, <strong>Tailwind CSS</strong>, <strong>Supabase</strong>, and <strong>FastAPI</strong>.`,
             btn_projects: "See Projects",
-            btn_email: "Email Me",
+            btn_email: "Contact Me",
+            quick_facts: "Quick facts",
+            sec_languages: "Languages",
+            sec_interests: "Interests",
             contact_header: "Get in touch",
+            form_name: "Name",
+            form_email: "Email",
+            form_message: "Message",
             form_send: "Send Message"
         },
         de: {
@@ -115,41 +129,41 @@ document.addEventListener('DOMContentLoaded', () => {
             nav_skills: "Fähigkeiten",
             nav_edu: "Ausbildung",
             nav_contact: "Kontakt",
+            hero_status: "Offen für Software- & Frontend-Rollen",
             hero_hi: "Hallo, ich bin",
-            hero_desc_html: `Motivierter Frontend-Entwickler auf dem Weg zum <strong>Full Stack</strong>. Starkes Fundament in HTML, CSS und JavaScript – aktuell spezialisiere ich mich auf den <strong>MERN-Stack</strong>, um skalierbare Anwendungen zu entwickeln.`,
+            hero_desc_html: `Frontend- &amp; Full-Stack-Entwickler (<strong>B.Tech CSE</strong> an der SRMIST, Delhi NCR). Ich entwickle Web-Apps mit <strong>React</strong>, <strong>Tailwind CSS</strong>, <strong>Supabase</strong> und <strong>FastAPI</strong>.`,
             btn_projects: "Projekte ansehen",
-            btn_email: "Schreib mir",
+            btn_email: "Kontakt",
+            quick_facts: "Kurzprofil",
+            sec_languages: "Sprachen",
+            sec_interests: "Interessen",
             contact_header: "Kontakt aufnehmen",
+            form_name: "Name",
+            form_email: "E-Mail",
+            form_message: "Nachricht",
             form_send: "Nachricht senden"
         }
     };
 
     let currentLang = localStorage.getItem('lang') || 'en';
+    if (!translations[currentLang]) currentLang = 'en';
 
     function updateLanguage(lang) {
-        // Update Toggle Button Text
-        if(langToggle) langToggle.textContent = lang === 'en' ? 'DE' : 'EN';
+        if (langToggle) langToggle.textContent = lang === 'en' ? 'DE' : 'EN';
 
-        // Update Text Elements
         translatableElements.forEach(el => {
             const key = el.getAttribute('data-i18n');
             if (key === 'hero_desc') {
-                el.innerHTML = translations[lang]['hero_desc_html'];
-            } 
-            else if (translations[lang][key]) {
+                el.innerHTML = translations[lang].hero_desc_html;
+            } else if (translations[lang][key]) {
                 el.textContent = translations[lang][key];
             }
         });
-
-        // Update Form Button explicitly
-        const formBtn = document.getElementById('submitBtn');
-        if(formBtn) formBtn.textContent = translations[lang]['form_send'];
     }
 
-    // Initialize Language
     updateLanguage(currentLang);
 
-    if(langToggle) {
+    if (langToggle) {
         langToggle.addEventListener('click', () => {
             currentLang = currentLang === 'en' ? 'de' : 'en';
             localStorage.setItem('lang', currentLang);
@@ -157,9 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ==========================================
-    // 7. CONTACT FORM HANDLING (Web3Forms)
-    // ==========================================
+    // Contact Form (Web3Forms)
     const contactForm = document.getElementById('contactForm');
     const submitBtn = document.getElementById('submitBtn');
     const formStatus = document.getElementById('formStatus');
@@ -168,7 +180,6 @@ document.addEventListener('DOMContentLoaded', () => {
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            // Dynamic loading text based on language
             submitBtn.textContent = currentLang === 'en' ? 'Sending...' : 'Senden...';
             submitBtn.disabled = true;
             submitBtn.style.opacity = '0.7';
@@ -177,29 +188,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
             try {
                 const response = await fetch('https://api.web3forms.com/submit', {
-                    method: 'POST', body: formData
+                    method: 'POST',
+                    body: formData
                 });
                 const result = await response.json();
 
                 if (result.success) {
-                    formStatus.textContent = currentLang === 'en' 
-                        ? "Message sent successfully!" 
+                    formStatus.textContent = currentLang === 'en'
+                        ? "Message sent successfully!"
                         : "Nachricht erfolgreich gesendet!";
-                    formStatus.style.color = "#4ade80"; // Green
+                    formStatus.style.color = "#22c55e";
                     contactForm.reset();
                 } else {
-                    formStatus.textContent = currentLang === 'en' 
-                        ? "Something went wrong." 
+                    formStatus.textContent = currentLang === 'en'
+                        ? "Something went wrong."
                         : "Etwas ist schief gelaufen.";
-                    formStatus.style.color = "#f87171"; // Red
+                    formStatus.style.color = "#f87171";
                 }
-            } catch (error) {
+            } catch {
                 formStatus.textContent = "Network error.";
                 formStatus.style.color = "#f87171";
             } finally {
                 setTimeout(() => {
-                    // Restore original text based on current language
-                    submitBtn.textContent = translations[currentLang]['form_send'];
+                    submitBtn.textContent = translations[currentLang].form_send;
                     submitBtn.disabled = false;
                     submitBtn.style.opacity = '1';
                     formStatus.textContent = "";

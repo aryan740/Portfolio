@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Aryan — Aspiring MERN Stack Developer</title>
-  <meta name="description" content="Aryan — Frontend Developer transitioning to MERN Stack. HTML • CSS • JavaScript • React. Building futuristic web applications." />
+  <title>Aryan Goyat — Frontend &amp; Full-Stack Developer</title>
+  <meta name="description" content="Aryan Goyat — B.Tech CSE student at SRMIST building React, Supabase, and Full-Stack web applications." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181b'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-size='16' font-weight='700'%3EA%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="scanline"></div>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#home"><span class="brand-neo">ARYAN</span><small> — MERN Learner</small></a>
+      <a class="brand" href="#home">
+        <span class="brand-mark">A</span>
+        <span class="brand-name">Aryan Goyat</span>
+      </a>
 
       <nav id="nav" class="nav" aria-label="Primary">
         <a href="#projects" data-i18n="nav_projects">Projects</a>
@@ -23,52 +26,164 @@
       </nav>
 
       <div class="header-actions">
-        <button id="langToggle" class="btn btn-ghost" aria-label="Toggle language">DE</button>
-        
-        <button id="themeToggle" class="btn btn-ghost" aria-label="Toggle theme">🌗</button>
+        <button id="langToggle" class="btn-ghost" type="button" aria-label="Switch language">DE</button>
+        <button id="themeToggle" class="btn-ghost" type="button" aria-label="Toggle color theme">Light</button>
+        <button id="menuToggle" class="btn-ghost mobile-only" type="button" aria-label="Toggle menu" aria-expanded="false">Menu</button>
       </div>
     </div>
+
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="#skills" data-i18n="nav_skills">Skills</a>
+        <a href="#education" data-i18n="nav_edu">Education</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </div>
+    </nav>
   </header>
 
   <main>
     <section id="home" class="hero">
       <div class="container hero-grid">
         <div class="hero-text">
-          <h1><span data-i18n="hero_hi">Hi, I'm</span> <span class="accent">Aryan</span></h1>
+          <div class="status-pill" data-i18n="hero_status">Open to Software &amp; Frontend Roles</div>
+          <h1><span data-i18n="hero_hi">Hi, I'm</span> <span class="accent">Aryan Goyat</span></h1>
           <p class="lead" data-i18n="hero_desc">
-            Motivated Frontend Developer transitioning to Full Stack. 
-            Strong foundation in HTML, CSS and JavaScript — currently expanding into the <strong>MERN Stack</strong> (MongoDB, Express, React, Node) to build scalable, production-ready applications.
+            Frontend &amp; Full-Stack Developer pursuing <strong>B.Tech CSE</strong> at SRMIST, Delhi NCR. I build responsive web apps with <strong>React</strong>, <strong>Tailwind CSS</strong>, <strong>Supabase</strong>, and <strong>FastAPI</strong>.
           </p>
 
           <div class="cta-row">
             <a class="btn" href="#projects" data-i18n="btn_projects">See Projects</a>
-            <a class="btn btn-outline" href="mailto:aryangoyat2004@gmail.com" data-i18n="btn_email">Email Me</a>
+            <a class="btn btn-outline" href="#contact" data-i18n="btn_email">Contact Me</a>
             <a class="link" href="https://github.com/aryan740" target="_blank" rel="noopener">GitHub</a>
-            <a class="link" href="https://linkedin.com/in/YOUR_PROFILE" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="link" href="https://www.linkedin.com/in/aryan-goyat-35b985286/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
 
           <ul class="meta-list">
-            <li><strong>Location:</strong> Karnal / New Delhi NCR</li>
-            <li><strong>Current Focus:</strong> MERN Stack & React.js</li>
-            <li><strong>Availability:</strong> Open for Internships</li>
+            <li><strong>Location:</strong> Karnal / Delhi NCR, India</li>
+            <li><strong>Focus:</strong> React, TypeScript/JS, Supabase, Full-Stack Web</li>
+            <li><strong>Availability:</strong> Internships &amp; New-Grad SWE Roles</li>
           </ul>
         </div>
 
-        <div class="hero-card">
-          <div class="card futuristic">
-            <h3>Quick facts</h3>
+        <aside class="hero-card">
+          <div class="card">
+            <h2 class="card-heading" data-i18n="quick_facts">Quick facts</h2>
             <dl>
-              <dt>Education</dt>
+              <dt>Degree</dt>
               <dd>B.Tech — CSE (SRM IST Ghaziabad)</dd>
               <dt>CGPA</dt>
               <dd><strong>9.42</strong></dd>
+              <dt>Primary Stack</dt>
+              <dd>React · JavaScript · Tailwind · Supabase</dd>
               <dt>Languages</dt>
-              <dd>English • Hindi • German (A1)</dd>
-              <dt>Core Tech</dt>
-              <dd>HTML • CSS • JS (ES6) • React (learning)</dd>
+              <dd>English · Hindi · German (A1)</dd>
             </dl>
-            <div class="small">Tip: Constantly shipping code and learning new technologies.</div>
+            <div class="card-foot">Shipping real-time web tools, decision dashboards, and ML-backed APIs.</div>
           </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="projects-header">
+          <h2 data-i18n="nav_projects">Projects</h2>
+          <div class="project-filters" role="toolbar" aria-label="Project filters">
+            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="react" aria-pressed="false">React &amp; Full-Stack</button>
+            <button class="filter-btn" type="button" data-filter="ml" aria-pressed="false">ML &amp; API</button>
+            <button class="filter-btn" type="button" data-filter="frontend" aria-pressed="false">Frontend &amp; Games</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card featured-card" data-tags="react">
+            <div class="pc-head">
+              <h3>Synapse — Team Kanban Board</h3>
+              <span class="tag tag-live">Live</span>
+            </div>
+            <p>
+              Real-time Kanban board for teams with 5 workflow columns, invite links, role-based access (admin, manager, employee), task checklists, comments, trash recovery, and CSV/JSON timeline export.
+            </p>
+            <p class="tech">React 19 · Vite · Tailwind CSS · Supabase (Auth, Postgres, Realtime)</p>
+            <div class="card-actions">
+              <a class="btn btn-sm" href="https://aryan740.github.io/Kanban-Project/" target="_blank" rel="noopener">Live App</a>
+              <a class="btn btn-sm btn-outline" href="https://github.com/aryan740/Kanban-Project" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="react">
+            <div class="pc-head">
+              <h3>ShipOptima — Carrier &amp; SLA Optimizer</h3>
+              <span class="tag tag-live">Live</span>
+            </div>
+            <p>
+              Logistics decision-support dashboard comparing upfront carrier freight fees against expected SLA breach penalties across transit corridors with interactive cost-vs-risk modeling.
+            </p>
+            <p class="tech">React · Vite · Tailwind CSS · Lucide Icons</p>
+            <div class="card-actions">
+              <a class="btn btn-sm" href="https://aryan740.github.io/ship-optima/" target="_blank" rel="noopener">Live Demo</a>
+              <a class="btn btn-sm btn-outline" href="https://github.com/aryan740/ship-optima" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="ml">
+            <div class="pc-head">
+              <h3>Traffic Risk Predictor</h3>
+              <span class="tag tag-live">Live</span>
+            </div>
+            <p>
+              Decoupled ML web application predicting traffic accident severity from weather, time, and road features via a containerized FastAPI inference backend hosted on Hugging Face Spaces.
+            </p>
+            <p class="tech">JavaScript · Python · FastAPI · Scikit-Learn · Docker</p>
+            <div class="card-actions">
+              <a class="btn btn-sm" href="https://aryan740.github.io/Traffic-Risk-AI/" target="_blank" rel="noopener">Live Demo</a>
+              <a class="btn btn-sm btn-outline" href="https://github.com/aryan740/Traffic-Risk-AI" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="frontend">
+            <div class="pc-head">
+              <h3>Lumina Xchange</h3>
+            </div>
+            <p>
+              Real-time currency converter with live exchange rate lookups, country flag previews, and instant cross-currency calculation.
+            </p>
+            <p class="tech">HTML5 · CSS3 · JavaScript · Exchange Rate API</p>
+            <div class="card-actions">
+              <a class="btn btn-sm" href="https://aryan740.github.io/Currency-Convertor/" target="_blank" rel="noopener">View Live</a>
+              <a class="btn btn-sm btn-outline" href="https://github.com/aryan740/Currency-Convertor" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="frontend">
+            <div class="pc-head">
+              <h3>Tesla Homepage Clone</h3>
+            </div>
+            <p>
+              Responsive landing page recreation focused on section snapping, clean layout hierarchy, and mobile-first breakpoints.
+            </p>
+            <p class="tech">HTML5 · CSS3 · JavaScript · GitHub Pages</p>
+            <div class="card-actions">
+              <a class="btn btn-sm" href="https://aryan740.github.io/Tesla-Clone/" target="_blank" rel="noopener">View Live</a>
+              <a class="btn btn-sm btn-outline" href="https://github.com/aryan740/Tesla-Clone" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="frontend">
+            <div class="pc-head">
+              <h3>Tic-Tac-Toe &amp; Rock-Paper-Scissors</h3>
+            </div>
+            <p>
+              Classic browser mini-games built with vanilla JavaScript, win/draw state detection, reset flows, and responsive touch controls.
+            </p>
+            <p class="tech">JavaScript · DOM · HTML5 · CSS3</p>
+            <div class="card-actions">
+              <a class="btn btn-sm" href="https://aryan740.github.io/Tic-Tac-Toe/" target="_blank" rel="noopener">Play Tic-Tac-Toe</a>
+              <a class="btn btn-sm btn-outline" href="https://github.com/aryan740/Tic-Tac-Toe" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -78,111 +193,32 @@
         <h2 data-i18n="nav_skills">Skills</h2>
         <div class="skills-grid">
           <div class="skill-card">
-            <h3>Frontend Development</h3>
+            <h3>Frontend Engineering</h3>
             <ul>
-              <li>HTML5</li>
-              <li>CSS3 (Flexbox, Grid)</li>
-              <li>JavaScript (ES6+)</li>
-              <li>Responsive Web Design</li>
-              <li>React.js (Learning)</li>
+              <li>React (Hooks, Context, Lazy Code-Splitting)</li>
+              <li>JavaScript (ES6+), HTML5, CSS3</li>
+              <li>Tailwind CSS &amp; Responsive Design</li>
+              <li>Vite &amp; Component Architecture</li>
             </ul>
           </div>
           <div class="skill-card">
-            <h3>Programming & Concepts</h3>
+            <h3>Backend, Data &amp; ML</h3>
             <ul>
-              <li>C++ (Basic)</li>
-              <li>Python (Basic scripting)</li>
-              <li>Data Structures & Algorithms (Beginner)</li>
-              <li>OOP</li>
-              <li>Problem Solving</li>
+              <li>Supabase (Auth, PostgreSQL, RLS, Realtime)</li>
+              <li>FastAPI &amp; REST API Integration</li>
+              <li>MySQL &amp; Python (Scikit-Learn, Pandas)</li>
+              <li>C++ (Data Structures &amp; Algorithms, OOP)</li>
             </ul>
           </div>
           <div class="skill-card">
-            <h3>Tools & Technologies</h3>
+            <h3>Tooling &amp; Deployment</h3>
             <ul>
-              <li>Git & GitHub</li>
-              <li>VS Code</li>
-              <li>Canva</li>
-              <li>Linux basics</li>
-              <li>Deployment: GitHub Pages</li>
+              <li>Git, GitHub &amp; GitHub Actions</li>
+              <li>Docker (Containerized APIs)</li>
+              <li>GitHub Pages, Vercel &amp; Hugging Face Spaces</li>
+              <li>ESLint &amp; Browser Debugging</li>
             </ul>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="projects-header">
-          <h2 data-i18n="nav_projects">Projects</h2>
-          <div class="project-filters" role="toolbar" aria-label="Project filters">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="react">React</button>
-            <button class="filter-btn" data-filter="frontend">Frontend</button>
-            <button class="filter-btn" data-filter="games">Games</button>
-          </div>
-        </div>
-
-        <div class="projects-grid" id="projectsGrid">
-          
-          <article class="project-card tag-react" data-tags="react">
-            <div class="pc-head">
-              <h3>React Web App <span class="tag in-progress">In progress</span></h3>
-            </div>
-            <p>Building a React-based application focused on component architecture, hooks, routing, and API integration. Emphasis on performance and responsive design.</p>
-            <p class="tech"><strong>Tech:</strong> React, Hooks, React Router, Fetch API</p>
-            <div class="card-actions">
-              <a class="btn btn-sm disabled" aria-disabled="true">Live (coming)</a>
-            </div>
-          </article>
-
-          <article class="project-card tag-frontend" data-tags="frontend">
-            <div class="pc-head">
-              <h3>Lumina Xchange</h3>
-            </div>
-            <p>A dynamic currency converter providing real-time exchange rates. Features a clean, futuristic UI with seamless country flag integration and accurate financial conversions.</p>
-            <p class="tech"><strong>Tech:</strong> HTML, CSS, JavaScript, Exchange Rate API</p>
-            <div class="card-actions">
-              <a class="btn btn-sm" href="https://aryan740.github.io/Currency-Convertor/" target="_blank" rel="noopener">View Live</a>
-              <a class="btn btn-sm" href="https://github.com/aryan740/Currency-Convertor" target="_blank" rel="noopener">Repo</a>
-            </div>
-          </article>
-
-          <article class="project-card tag-frontend" data-tags="frontend">
-            <div class="pc-head">
-              <h3>Tesla Homepage Clone</h3>
-            </div>
-            <p>Built a responsive landing page using HTML, CSS and JavaScript. Implemented smooth transitions and mobile-first layout.</p>
-            <p class="tech"><strong>Tech:</strong> HTML, CSS, JavaScript, GitHub Pages</p>
-            <div class="card-actions">
-              <a class="btn btn-sm" href="https://aryan740.github.io/Tesla-Clone/" target="_blank" rel="noopener">View Live</a>
-              <a class="btn btn-sm" href="https://github.com/aryan740" target="_blank" rel="noopener">Repo</a>
-            </div>
-          </article>
-
-          <article class="project-card tag-games" data-tags="games">
-            <div class="pc-head">
-              <h3>Tic-Tac-Toe</h3>
-            </div>
-            <p>Turn-based game built with vanilla JS and clean DOM updates. Focused on modular code and simple UX.</p>
-            <p class="tech"><strong>Tech:</strong> JavaScript, DOM, HTML, CSS</p>
-            <div class="card-actions">
-              <a class="btn btn-sm" href="https://aryan740.github.io/Tic-Tac-Toe/" target="_blank" rel="noopener">Play Live</a>
-              <a class="btn btn-sm" href="https://github.com/aryan740" target="_blank" rel="noopener">Repo</a>
-            </div>
-          </article>
-
-          <article class="project-card tag-games" data-tags="games">
-            <div class="pc-head">
-              <h3>Rock-Paper-Scissors</h3>
-            </div>
-            <p>Interactive game showcasing randomized opponent choices and clean event handling. Simple UX with mobile-friendly buttons.</p>
-            <p class="tech"><strong>Tech:</strong> JavaScript, HTML, CSS</p>
-            <div class="card-actions">
-              <a class="btn btn-sm" href="https://aryan740.github.io/Rock-Paper-Scissors/" target="_blank" rel="noopener">Play Live</a>
-              <a class="btn btn-sm" href="https://github.com/aryan740" target="_blank" rel="noopener">Repo</a>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -192,19 +228,19 @@
         <h2 data-i18n="nav_edu">Education</h2>
         <div class="edu-grid">
           <div class="edu-card">
-            <h3>B.Tech — Computer Science & Engineering</h3>
+            <h3>B.Tech — Computer Science &amp; Engineering</h3>
             <p>SRM Institute of Science and Technology, Ghaziabad (08/2023 – Present)</p>
-            <p><strong>CGPA:</strong> 9.42</p>
+            <p class="edu-score"><strong>CGPA:</strong> 9.42</p>
           </div>
           <div class="edu-card">
             <h3>CBSE — Class XII (MPC)</h3>
             <p>Sant Gyaneshwar Model School (04/2022 – 03/2023)</p>
-            <p><strong>Percentage:</strong> 71.2%</p>
+            <p class="edu-score"><strong>Percentage:</strong> 71.2%</p>
           </div>
           <div class="edu-card">
             <h3>CBSE — Class X</h3>
             <p>Gita Niketan Awasiya Vidyalaya (04/2020 – 03/2021)</p>
-            <p><strong>Percentage:</strong> 91.2%</p>
+            <p class="edu-score"><strong>Percentage:</strong> 91.2%</p>
           </div>
         </div>
       </div>
@@ -213,7 +249,7 @@
     <section class="section">
       <div class="container two-col">
         <div>
-          <h2>Languages</h2>
+          <h2 data-i18n="sec_languages">Languages</h2>
           <ul class="simple-list">
             <li>English — Professional Working Proficiency</li>
             <li>Hindi — Native</li>
@@ -221,11 +257,11 @@
           </ul>
         </div>
         <div>
-          <h2>Interests</h2>
+          <h2 data-i18n="sec_interests">Interests</h2>
           <ul class="simple-list">
-            <li>Frontend development & UI/UX</li>
-            <li>Public learning & content creation</li>
-            <li>Personal finance & startups</li>
+            <li>Frontend architecture &amp; product UI/UX</li>
+            <li>Building practical full-stack web tools</li>
+            <li>Personal finance &amp; startups</li>
             <li>Fitness</li>
           </ul>
         </div>
@@ -240,35 +276,34 @@
             <h3 data-i18n="contact_header">Get in touch</h3>
             <p>Email: <a href="mailto:aryangoyat2004@gmail.com">aryangoyat2004@gmail.com</a></p>
             <p>Phone: <a href="tel:+917404527004">+91 74045 27004</a></p>
-            <p>Location: Karnal / New Delhi NCR</p>
+            <p>Location: Karnal / Delhi NCR, India</p>
             <div class="socials">
               <a href="https://github.com/aryan740" target="_blank" rel="noopener">GitHub</a>
-              <a href="https://linkedin.com/in/YOUR_PROFILE" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://www.linkedin.com/in/aryan-goyat-35b985286/" target="_blank" rel="noopener">LinkedIn</a>
             </div>
           </div>
 
           <form id="contactForm" class="contact-form">
             <input type="hidden" name="access_key" value="b801b500-229d-471b-914e-7d886ee5a1a1">
-
             <input type="hidden" name="subject" value="New Submission from Aryan's Portfolio">
 
             <label>
-              <span>Name</span>
-              <input type="text" name="name" id="name" required placeholder="John Doe">
+              <span data-i18n="form_name">Name</span>
+              <input type="text" name="name" id="name" required placeholder="Alex Morgan">
             </label>
             <label>
-              <span>Email</span>
-              <input type="email" name="email" id="email" required placeholder="john@example.com">
+              <span data-i18n="form_email">Email</span>
+              <input type="email" name="email" id="email" required placeholder="alex@company.com">
             </label>
             <label>
-              <span>Message</span>
-              <textarea name="message" id="message" rows="5" required placeholder="Hi Aryan, I'd like to hire you..."></textarea>
+              <span data-i18n="form_message">Message</span>
+              <textarea name="message" id="message" rows="5" required placeholder="Hi Aryan, let's connect about..."></textarea>
             </label>
-            
+
             <div class="form-actions">
-              <button type="submit" class="btn" id="submitBtn">Send Message</button>
+              <button type="submit" class="btn" id="submitBtn" data-i18n="form_send">Send Message</button>
             </div>
-            <p id="formStatus" class="form-status"></p>
+            <p id="formStatus" class="form-status" aria-live="polite"></p>
           </form>
         </div>
       </div>
@@ -277,10 +312,10 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div>© <span id="year"></span> Aryan — Aspiring MERN Developer</div>
+      <div>© <span id="year"></span> Aryan Goyat</div>
       <div class="footer-links">
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
       </div>
     </div>
   </footer>
