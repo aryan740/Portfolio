@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const yearSpan = document.getElementById('year');
     if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
-    // Mobile Navigation Toggle
+    // Mobile Menu Toggle
     const menuToggle = document.getElementById('menuToggle');
     const mobileNav = document.getElementById('mobileNav');
 
@@ -26,42 +26,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Theme Toggle
+    // Warm Light (default) / Dark Theme Toggle
     const themeToggle = document.getElementById('themeToggle');
     const html = document.documentElement;
 
     function syncThemeUI() {
-        const isLight = html.getAttribute('data-theme') === 'light';
+        const isDark = html.getAttribute('data-theme') === 'dark';
         if (themeToggle) {
-            themeToggle.textContent = isLight ? 'Dark' : 'Light';
-            themeToggle.setAttribute('aria-pressed', String(isLight));
+            themeToggle.textContent = isDark ? 'Light' : 'Dark';
+            themeToggle.setAttribute('aria-pressed', String(isDark));
         }
     }
 
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-        html.setAttribute('data-theme', 'light');
+    const savedTheme = localStorage.getItem('portfolio_theme');
+    if (savedTheme === 'dark') {
+        html.setAttribute('data-theme', 'dark');
     } else {
-        html.removeAttribute('data-theme');
+        html.setAttribute('data-theme', 'light');
     }
     syncThemeUI();
 
     if (themeToggle) {
         themeToggle.addEventListener('click', () => {
-            if (html.getAttribute('data-theme') === 'light') {
-                html.removeAttribute('data-theme');
-                localStorage.setItem('theme', 'dark');
-            } else {
-                html.setAttribute('data-theme', 'light');
-                localStorage.setItem('theme', 'light');
-            }
+            const isDark = html.getAttribute('data-theme') === 'dark';
+            const nextTheme = isDark ? 'light' : 'dark';
+            html.setAttribute('data-theme', nextTheme);
+            localStorage.setItem('portfolio_theme', nextTheme);
             syncThemeUI();
         });
     }
 
     // Project Filtering
     const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
+    const workItems = document.querySelectorAll('.work-item');
 
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -74,31 +71,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const filterValue = btn.getAttribute('data-filter');
 
-            projectCards.forEach(card => {
-                const tags = card.getAttribute('data-tags') || '';
+            workItems.forEach(item => {
+                const tags = item.getAttribute('data-tags') || '';
                 if (filterValue === 'all' || tags.split(/\s+/).includes(filterValue)) {
-                    card.style.display = 'flex';
+                    item.style.display = '';
                 } else {
-                    card.style.display = 'none';
+                    item.style.display = 'none';
                 }
             });
         });
     });
-
-    // Smooth Scroll to Contact
-    const contactTriggers = document.querySelectorAll('a[href="#contact"]');
-    const contactSection = document.getElementById('contact');
-    const firstInput = document.getElementById('name');
-
-    if (contactSection) {
-        contactTriggers.forEach(trigger => {
-            trigger.addEventListener('click', () => {
-                if (firstInput && trigger.classList.contains('btn-outline')) {
-                    setTimeout(() => firstInput.focus(), 500);
-                }
-            });
-        });
-    }
 
     // EN / DE Translations
     const langToggle = document.getElementById('langToggle');
@@ -106,38 +88,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const translations = {
         en: {
-            nav_projects: "Projects",
-            nav_skills: "Skills",
+            nav_work: "Selected Work",
+            nav_stack: "Stack & Tools",
             nav_edu: "Education",
-            nav_contact: "Contact",
-            hero_status: "Open to Software & Frontend Roles",
-            hero_hi: "Hi, I'm",
-            hero_desc_html: `Frontend &amp; Full-Stack Developer pursuing <strong>B.Tech CSE</strong> at SRMIST, Delhi NCR. I build responsive web apps with <strong>React</strong>, <strong>Tailwind CSS</strong>, <strong>Supabase</strong>, and <strong>FastAPI</strong>.`,
-            btn_projects: "See Projects",
-            btn_email: "Contact Me",
-            quick_facts: "Quick facts",
-            sec_languages: "Languages",
-            sec_interests: "Interests",
-            contact_header: "Get in touch",
+            nav_contact: "Get in touch",
+            hero_location: "Delhi NCR, India · B.Tech CSE @ SRMIST",
+            hero_title: "I’m Aryan — a frontend & full-stack developer building thoughtful web tools.",
+            hero_desc: "I focus on fast, maintainable interfaces in React and Tailwind CSS, backed by PostgreSQL, Supabase, and Python APIs. Currently looking for software engineering and frontend roles.",
+            btn_work: "View selected work",
+            proj_synapse_html: "Multi-tenant Kanban board for teams to organize tasks across five columns with live database sync via Supabase Realtime. Supports drag-and-drop, touch drag, keyboard navigation, invite links (<code>?join=</code>), role permissions (admin, manager, employee), checklists, comments, trash recovery, and CSV/JSON timeline exports.",
+            proj_shipoptima: "Logistics decision-support interface that weighs carrier freight fees against expected SLA breach penalties across transit corridors, letting dispatchers compare total risk-adjusted shipping cost interactively.",
+            proj_traffic: "Decoupled frontend calling a containerized FastAPI inference service deployed on Hugging Face Spaces. Uses a Random Forest classifier trained with SMOTE on weather, time-of-day, and road infrastructure features.",
+            sec_languages: "Spoken Languages",
+            contact_note: "If you’re hiring for a frontend or full-stack role, or want to chat about a project, send a note here or reach out directly.",
             form_name: "Name",
             form_email: "Email",
             form_message: "Message",
-            form_send: "Send Message"
+            form_send: "Send message"
         },
         de: {
-            nav_projects: "Projekte",
-            nav_skills: "Fähigkeiten",
+            nav_work: "Ausgewählte Projekte",
+            nav_stack: "Stack & Tools",
             nav_edu: "Ausbildung",
             nav_contact: "Kontakt",
-            hero_status: "Offen für Software- & Frontend-Rollen",
-            hero_hi: "Hallo, ich bin",
-            hero_desc_html: `Frontend- &amp; Full-Stack-Entwickler (<strong>B.Tech CSE</strong> an der SRMIST, Delhi NCR). Ich entwickle Web-Apps mit <strong>React</strong>, <strong>Tailwind CSS</strong>, <strong>Supabase</strong> und <strong>FastAPI</strong>.`,
-            btn_projects: "Projekte ansehen",
-            btn_email: "Kontakt",
-            quick_facts: "Kurzprofil",
+            hero_location: "Delhi NCR, Indien · B.Tech CSE @ SRMIST",
+            hero_title: "Ich bin Aryan — Frontend- & Full-Stack-Entwickler für klare, schnelle Web-Tools.",
+            hero_desc: "Mein Fokus liegt auf wartbaren Interfaces mit React und Tailwind CSS, kombiniert mit PostgreSQL, Supabase und Python-APIs. Derzeit offen für Software-Engineering- und Frontend-Rollen.",
+            btn_work: "Projekte ansehen",
+            proj_synapse_html: "Mandantenfähiges Kanban-Board für Teams mit fünf Spalten und Live-Synchronisierung über Supabase Realtime. Unterstützt Drag-and-Drop, Touch, Tastaturnavigation, Einladungslinks (<code>?join=</code>), Rollenrechte, Checklisten, Kommentare, Papierkorb-Wiederherstellung und CSV/JSON-Export.",
+            proj_shipoptima: "Logistik-Dashboard zum Vergleich von Frachtkosten und erwarteten SLA-Verzugsstrafen entlang von Lieferkorridoren mit interaktiver Risiko-Kosten-Analyse.",
+            proj_traffic: "Entkoppeltes Frontend mit angebundener, containerisierter FastAPI-Inferenz auf Hugging Face Spaces. Nutzt einen Random-Forest-Klassifikator (mit SMOTE) für Wetter-, Zeit- und Straßendaten.",
             sec_languages: "Sprachen",
-            sec_interests: "Interessen",
-            contact_header: "Kontakt aufnehmen",
+            contact_note: "Wenn Sie für eine Frontend- oder Full-Stack-Position suchen oder über ein Projekt sprechen möchten, schreiben Sie mir gern hier oder direkt per E-Mail.",
             form_name: "Name",
             form_email: "E-Mail",
             form_message: "Nachricht",
@@ -149,12 +131,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!translations[currentLang]) currentLang = 'en';
 
     function updateLanguage(lang) {
+        html.setAttribute('lang', lang);
         if (langToggle) langToggle.textContent = lang === 'en' ? 'DE' : 'EN';
 
         translatableElements.forEach(el => {
             const key = el.getAttribute('data-i18n');
-            if (key === 'hero_desc') {
-                el.innerHTML = translations[lang].hero_desc_html;
+            if (key === 'proj_synapse') {
+                el.innerHTML = translations[lang].proj_synapse_html;
             } else if (translations[lang][key]) {
                 el.textContent = translations[lang][key];
             }
@@ -195,19 +178,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (result.success) {
                     formStatus.textContent = currentLang === 'en'
-                        ? "Message sent successfully!"
-                        : "Nachricht erfolgreich gesendet!";
-                    formStatus.style.color = "#22c55e";
+                        ? "Message sent successfully."
+                        : "Nachricht erfolgreich gesendet.";
+                    formStatus.style.color = "#16a34a";
                     contactForm.reset();
                 } else {
                     formStatus.textContent = currentLang === 'en'
-                        ? "Something went wrong."
+                        ? "Something went wrong. Please email directly."
                         : "Etwas ist schief gelaufen.";
-                    formStatus.style.color = "#f87171";
+                    formStatus.style.color = "#dc2626";
                 }
             } catch {
                 formStatus.textContent = "Network error.";
-                formStatus.style.color = "#f87171";
+                formStatus.style.color = "#dc2626";
             } finally {
                 setTimeout(() => {
                     submitBtn.textContent = translations[currentLang].form_send;
