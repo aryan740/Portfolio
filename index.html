@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Aryan Goyat — Frontend &amp; Full-Stack Developer</title>
-  <meta name="description" content="Aryan Goyat — B.Tech CSE student at SRMIST building React, Supabase, data visualization, and full-stack web applications." />
+  <title>Aryan Goyat — Software Engineer (Frontend &amp; Full-Stack)</title>
+  <meta name="description" content="Aryan Goyat — B.Tech CSE student at SRMIST (Class of 2027, CGPA 9.42) building React, Supabase, data visualization, and FastAPI web applications." />
   <meta name="theme-color" content="#faf8f5" />
   <link rel="canonical" href="https://aryan740.github.io/Portfolio/" />
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://aryan740.github.io/Portfolio/" />
-  <meta property="og:title" content="Aryan Goyat — Frontend &amp; Full-Stack Developer" />
-  <meta property="og:description" content="React, Supabase, d3-geo, and FastAPI web applications by Aryan Goyat (B.Tech CSE @ SRMIST), auto-synced with GitHub." />
+  <meta property="og:title" content="Aryan Goyat — Software Engineer (Frontend &amp; Full-Stack)" />
+  <meta property="og:description" content="React, Supabase, d3-geo, and FastAPI applications with interactive case studies and live GitHub sync." />
   <meta property="og:image" content="https://aryan740.github.io/Portfolio/assets/synapse-demo.gif" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Aryan Goyat — Frontend &amp; Full-Stack Developer" />
-  <meta name="twitter:description" content="React, Supabase, d3-geo, and FastAPI web applications by Aryan Goyat, auto-synced with GitHub." />
+  <meta name="twitter:title" content="Aryan Goyat — Software Engineer (Frontend &amp; Full-Stack)" />
+  <meta name="twitter:description" content="React, Supabase, d3-geo, and FastAPI applications with interactive case studies and live GitHub sync." />
   <meta name="twitter:image" content="https://aryan740.github.io/Portfolio/assets/synapse-demo.gif" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1917'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23faf8f5' font-family='Georgia,serif' font-size='17' font-weight='700'%3EA%3C/text%3E%3C/svg%3E" />
@@ -35,16 +35,13 @@
 
       <nav id="nav" class="nav" aria-label="Primary">
         <a href="#work" data-i18n="nav_work">Work</a>
+        <a href="#synapse-demo" data-i18n="nav_demo">Interactive Demo</a>
         <a href="#stack" data-i18n="nav_stack">Stack</a>
-        <a href="#education" data-i18n="nav_edu">Education</a>
+        <a href="resume.html" data-i18n="nav_resume">Resume</a>
         <a href="#contact" data-i18n="nav_contact">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <button id="cmdTrigger" class="cmd-trigger" type="button" aria-label="Open quick command menu" title="Quick jump (Ctrl+K)">
-          <span data-i18n="cmd_label">Jump</span>
-          <kbd>⌘K</kbd>
-        </button>
         <button id="langToggle" class="text-btn" type="button" aria-label="Switch language">DE</button>
         <span class="sep" aria-hidden="true">/</span>
         <button id="themeToggle" class="text-btn" type="button" aria-label="Toggle color theme">Dark</button>
@@ -55,8 +52,9 @@
     <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation" hidden>
       <div class="container mobile-nav-inner">
         <a href="#work" data-i18n="nav_work">Work</a>
+        <a href="#synapse-demo" data-i18n="nav_demo">Interactive Demo</a>
         <a href="#stack" data-i18n="nav_stack">Stack</a>
-        <a href="#education" data-i18n="nav_edu">Education</a>
+        <a href="resume.html" data-i18n="nav_resume">Resume</a>
         <a href="#contact" data-i18n="nav_contact">Contact</a>
       </div>
     </nav>
@@ -65,105 +63,55 @@
   <main class="container">
     <!-- Hero -->
     <section id="home" class="hero">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow" data-i18n="hero_location">Delhi NCR, India · B.Tech CSE @ SRMIST</p>
-          <h1 data-i18n="hero_title">
-            I’m Aryan — a frontend &amp; full-stack developer building thoughtful web tools.
-          </h1>
-          <p class="lead" data-i18n="hero_desc">
-            I focus on fast, maintainable interfaces in React and Tailwind CSS, backed by PostgreSQL, Supabase, and FastAPI. Currently building interactive data apps and open to software engineering and frontend roles.
-          </p>
+      <div class="hero-top-row">
+        <p class="eyebrow" data-i18n="hero_location">Delhi NCR, India · B.Tech CSE @ SRMIST · Open to SWE &amp; Frontend Roles</p>
+        <a href="#work" class="editorial-seal" aria-label="Jump to selected work">
+          <svg viewBox="0 0 100 100" width="68" height="68" aria-hidden="true">
+            <defs>
+              <path id="sealCircle" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+            </defs>
+            <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.35" />
+            <text font-size="8.4" font-family="ui-monospace, monospace" letter-spacing="2.35" fill="currentColor">
+              <textPath href="#sealCircle">ARYAN GOYAT · PORTFOLIO · 2026 · </textPath>
+            </text>
+            <text x="50" y="54" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-style="italic" fill="currentColor">AG</text>
+          </svg>
+        </a>
+      </div>
 
-          <div class="hero-links">
-            <a class="primary-link" href="#work" data-i18n="btn_work">View selected work</a>
-            <a class="inline-link" id="heroResumeLink" href="resume.html" data-i18n="link_resume">Resume ↗</a>
-            <a class="inline-link" id="heroEmailLink" href="mailto:aryangoyat2004@gmail.com">aryangoyat2004@gmail.com ↗</a>
-            <a class="inline-link" id="heroGithubLink" href="https://github.com/aryan740" target="_blank" rel="noopener">GitHub ↗</a>
-            <a class="inline-link" id="heroLinkedinLink" href="https://www.linkedin.com/in/aryan-goyat-35b985286/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          </div>
-        </div>
+      <h1 id="heroTitle" data-i18n="hero_title_html">
+        I’m Aryan — a frontend &amp; full-stack developer building
+        <span class="ink-underline">
+          thoughtful web tools
+          <svg viewBox="0 0 260 16" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M3 12 C 62 4, 178 3, 257 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+          </svg>
+        </span>.
+      </h1>
 
-        <!-- Editorial Workbench Card -->
-        <aside class="workbench-card" aria-label="Interactive developer snapshot">
-          <div class="wb-head">
-            <span class="wb-status">
-              <span class="wb-dot" aria-hidden="true"></span>
-              <span id="liveClock">Delhi NCR · IST</span>
-            </span>
-            <div class="wb-tabs" role="tablist" aria-label="Snapshot views">
-              <button class="wb-tab active" type="button" role="tab" aria-selected="true" data-wb-tab="index" data-i18n="wb_tab_index">Index</button>
-              <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb-tab="pulse" data-i18n="wb_tab_pulse">GitHub</button>
-              <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb-tab="notes" data-i18n="wb_tab_notes">Shortcuts</button>
-            </div>
-          </div>
+      <p class="lead" data-i18n="hero_desc">
+        I build fast, maintainable interfaces with React and Tailwind CSS, backed by PostgreSQL, Supabase, and FastAPI. Currently a B.Tech CSE student (Class of 2027, CGPA 9.42) seeking software engineering and frontend opportunities.
+      </p>
 
-          <!-- Tab 1: Flagship Index -->
-          <div class="wb-panel" data-wb-panel="index">
-            <p class="wb-caption" data-i18n="wb_index_caption">Flagship builds — click to jump:</p>
-            <ul class="wb-list">
-              <li>
-                <a class="wb-row" href="#work" data-jump-repo="Kanban-Project">
-                  <span class="wb-num">01</span>
-                  <span class="wb-name">Synapse</span>
-                  <span class="wb-tag">Realtime Kanban</span>
-                </a>
-              </li>
-              <li>
-                <a class="wb-row" href="#work" data-jump-repo="ship-optima">
-                  <span class="wb-num">02</span>
-                  <span class="wb-name">ShipOptima</span>
-                  <span class="wb-tag">36-State d3-geo</span>
-                </a>
-              </li>
-              <li>
-                <a class="wb-row" href="#work" data-jump-repo="Traffic-Risk-AI">
-                  <span class="wb-num">03</span>
-                  <span class="wb-name">Traffic Risk AI</span>
-                  <span class="wb-tag">FastAPI + PWA</span>
-                </a>
-              </li>
-            </ul>
-            <div class="wb-foot">
-              <span id="wbEduSummary">CGPA 9.42 · Class of 2027</span>
-              <button class="wb-mini-btn" type="button" id="wbPaletteOpen" data-i18n="wb_cmd_open">Open ⌘K →</button>
-            </div>
-          </div>
-
-          <!-- Tab 2: Live GitHub Cadence SVG -->
-          <div class="wb-panel" data-wb-panel="pulse" hidden>
-            <p class="wb-caption" id="wbPulseCaption" data-i18n="wb_pulse_caption">Recent GitHub repository activity</p>
-            <div id="commitSparkline" class="wb-sparkline" aria-label="GitHub repository push cadence"></div>
-            <div class="wb-foot">
-              <span id="wbLatestRepo">Latest push: Traffic-Risk-AI</span>
-              <a class="wb-mini-link" href="#activity" data-i18n="wb_see_feed">Feed ↓</a>
-            </div>
-          </div>
-
-          <!-- Tab 3: Interactive Keyboard Shortcuts & Focus -->
-          <div class="wb-panel" data-wb-panel="notes" hidden>
-            <p class="wb-caption" data-i18n="wb_notes_caption">Quick navigation &amp; tools:</p>
-            <div class="wb-keys">
-              <div class="wb-key-row"><kbd>Ctrl/⌘ K</kbd> <span data-i18n="wb_key_palette">Command palette</span></div>
-              <div class="wb-key-row"><kbd>T</kbd> <span data-i18n="wb_key_theme">Toggle Warm Light / Dark</span></div>
-              <div class="wb-key-row"><kbd>L</kbd> <span data-i18n="wb_key_lang">Switch EN / DE</span></div>
-              <div class="wb-key-row"><kbd>Click GIF</kbd> <span data-i18n="wb_key_zoom">Expand live demo preview</span></div>
-            </div>
-            <div class="wb-foot">
-              <span data-i18n="wb_role_fit">Open to SWE &amp; Frontend</span>
-              <a class="wb-mini-link" href="resume.html" data-i18n="link_resume">Resume ↗</a>
-            </div>
-          </div>
-        </aside>
+      <div class="hero-links">
+        <a class="primary-link" href="#work" data-i18n="btn_work">View selected work</a>
+        <a class="inline-link" id="heroResumeLink" href="resume.html" data-i18n="link_resume">Resume / CV ↗</a>
+        <a class="inline-link" id="heroEmailLink" href="mailto:aryangoyat2004@gmail.com">aryangoyat2004@gmail.com ↗</a>
+        <button id="heroCopyEmailBtn" class="copy-btn" type="button" data-email="aryangoyat2004@gmail.com" aria-label="Copy email address" data-i18n="copy_btn">Copy</button>
+        <a class="inline-link" id="heroGithubLink" href="https://github.com/aryan740" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="inline-link" id="heroLinkedinLink" href="https://www.linkedin.com/in/aryan-goyat-35b985286/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </section>
 
     <hr class="divider" />
 
-    <!-- Selected Work -->
+    <!-- Selected Work: Compact Cards + Case Study Triggers -->
     <section id="work" class="section">
       <div class="section-head">
-        <h2 data-i18n="nav_work">Selected Work</h2>
+        <div>
+          <h2 data-i18n="nav_work">Selected Work</h2>
+          <p class="section-subtitle" data-i18n="work_subtitle">Open any case study for architecture, decisions, and lessons learned.</p>
+        </div>
         <div class="filter-bar" role="toolbar" aria-label="Filter projects">
           <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true" data-i18n="filter_all">All</button>
           <button class="filter-btn" type="button" data-filter="react" aria-pressed="false">React &amp; Supabase</button>
@@ -173,7 +121,7 @@
 
       <div id="workList" class="work-list">
         <!-- Project 1: Synapse -->
-        <article class="work-item work-featured" data-tags="react" data-repo="Kanban-Project" id="proj-Kanban-Project">
+        <article class="work-item" data-tags="react" data-repo="Kanban-Project" id="proj-Kanban-Project">
           <div class="work-meta">
             <span class="work-num">01</span>
             <span class="work-stack">React 19 · Tailwind CSS · Supabase · Vite</span>
@@ -188,32 +136,24 @@
               </div>
             </div>
             <p class="work-summary" data-i18n="proj_synapse">
-              Multi-tenant Kanban board for teams to organize tasks across five columns with live database sync via Supabase Realtime. Supports drag-and-drop, touch drag, keyboard navigation, invite links (<code>?join=</code>), role permissions (admin, manager, employee), checklists, comments, trash recovery, and CSV/JSON timeline exports.
+              Multi-tenant Kanban board for teams to track work across five columns with live Supabase Realtime sync, role-based access control, checklists, soft-delete recovery, and CSV/JSON exports.
             </p>
             <ul class="work-highlights">
               <li>5-column Realtime sync</li>
               <li>Role-based RLS</li>
               <li>Soft-delete trash &amp; export</li>
             </ul>
-            <details class="work-arch">
-              <summary data-i18n="arch_toggle">Architecture &amp; engineering notes</summary>
-              <ul>
-                <li>Optimistic state updates paired with Supabase Postgres Changes subscriptions handle multi-tab sync and soft deletes without page reloads.</li>
-                <li>Row-Level Security policies scope workspaces by org ID, while modal inputs enforce employee-only checklist progress vs. manager/admin edits.</li>
-                <li>Live deployment requires workspace sign-in to protect multi-tenant data; the full board walkthrough is captured directly in the preview below.</li>
-              </ul>
-            </details>
-            <figure class="work-media">
-              <div class="media-chrome">
-                <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="chrome-url">aryan740.github.io/Kanban-Project</span>
-                <span class="work-zoom-hint">Click to expand ⤢</span>
-              </div>
-              <button class="work-media-btn" type="button" data-lightbox-src="assets/synapse-demo.gif" data-lightbox-caption="Recorded session: moving a card across columns and filtering by priority." aria-label="Expand preview: Synapse">
+            <div class="work-card-actions">
+              <button class="case-study-btn" type="button" data-open-case="Kanban-Project" data-i18n="btn_case_study">Read case study →</button>
+              <a class="inline-action-link" href="#synapse-demo" data-i18n="btn_try_mini">Try interactive mini-demo ↓</a>
+            </div>
+            <figure class="work-media gallery-frame">
+              <button class="work-media-btn" type="button" data-open-case="Kanban-Project" aria-label="Open Synapse case study">
                 <img src="assets/synapse-demo.gif" alt="Synapse Kanban board demo moving a task between columns and filtering by priority" loading="lazy" />
               </button>
               <figcaption class="work-media-caption">
                 <span>Recorded session: moving a card across columns and filtering by priority.</span>
+                <span class="work-zoom-hint">View case study →</span>
               </figcaption>
             </figure>
           </div>
@@ -235,32 +175,23 @@
               </div>
             </div>
             <p class="work-summary" data-i18n="proj_shipoptima">
-              Decision-support freight workbench calibrated for Indian corridors departing the Delhi NCR hub. Models upfront freight fees vs. hourly SLA breach penalties on an interactive 36-state/UT India map (<code>d3-geo</code> + TopoJSON), with a penalty breakeven curve, OSRM road routing, IATA volumetric billing, and 10 Vitest unit tests in CI.
+              Freight decision-support workbench calibrated for Indian corridors departing Delhi NCR. Compares upfront carrier freight fees against expected SLA breach penalties on a 36-state/UT d3-geo map.
             </p>
             <ul class="work-highlights">
               <li>36 states &amp; UTs (d3-geo)</li>
               <li>OSRM + Haversine fallback</li>
               <li>10 Vitest unit specs</li>
             </ul>
-            <details class="work-arch">
-              <summary data-i18n="arch_toggle">Architecture &amp; engineering notes</summary>
-              <ul>
-                <li>Renders clean SVG geometry from TopoJSON via d3-geo without heavy map-tile dependencies, keeping corridor zoom and risk coloring responsive.</li>
-                <li>Fetches live road distance via OSRM and drops cleanly to Haversine estimation if routing endpoints throttle or time out.</li>
-                <li>Cost, volumetric weight (IATA divisor), and breakeven calculation helpers are isolated and guarded by 10 automated Vitest specs on push.</li>
-              </ul>
-            </details>
-            <figure class="work-media">
-              <div class="media-chrome">
-                <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="chrome-url">aryan740.github.io/ship-optima</span>
-                <span class="work-zoom-hint">Click to expand ⤢</span>
-              </div>
-              <button class="work-media-btn" type="button" data-lightbox-src="https://raw.githubusercontent.com/aryan740/ship-optima/main/assets/shipoptima-demo.gif" data-lightbox-caption="Interactive 36-state/UT corridor map, penalty breakeven chart, and preset scenarios." aria-label="Expand preview: ShipOptima">
+            <div class="work-card-actions">
+              <button class="case-study-btn" type="button" data-open-case="ship-optima" data-i18n="btn_case_study">Read case study →</button>
+            </div>
+            <figure class="work-media gallery-frame">
+              <button class="work-media-btn" type="button" data-open-case="ship-optima" aria-label="Open ShipOptima case study">
                 <img src="https://raw.githubusercontent.com/aryan740/ship-optima/main/assets/shipoptima-demo.gif" alt="ShipOptima 36-state India corridor map, penalty breakeven chart, and scenario presets" loading="lazy" />
               </button>
               <figcaption class="work-media-caption">
                 <span>Interactive 36-state/UT corridor map, penalty breakeven chart, and preset scenarios.</span>
+                <span class="work-zoom-hint">View case study →</span>
               </figcaption>
             </figure>
           </div>
@@ -282,37 +213,91 @@
               </div>
             </div>
             <p class="work-summary" data-i18n="proj_traffic">
-              Installable predictive traffic telemetry PWA hosted on GitHub Pages calling a containerized FastAPI + Scikit-Learn API on Hugging Face Spaces. Features live Open-Meteo weather auto-fill, a 5-waypoint Leaflet Route Risk Analyzer, 24-hour risk curve, 7×24 weekly heatmap, and a tabbed Model Card with calibration and <code>/explain</code> support.
+              Installable predictive traffic telemetry PWA on GitHub Pages backed by a Dockerized FastAPI + Scikit-Learn service on Hugging Face Spaces, featuring Open-Meteo weather auto-fill, 5-waypoint Leaflet routing, and /explain attribution.
             </p>
             <ul class="work-highlights">
               <li>Installable PWA</li>
               <li>Calibrated SMOTE + /explain</li>
               <li>Live Open-Meteo + Leaflet</li>
             </ul>
-            <details class="work-arch">
-              <summary data-i18n="arch_toggle">Architecture &amp; engineering notes</summary>
-              <ul>
-                <li>Decoupled static PWA frontend on GitHub Pages calls a Dockerized FastAPI backend on Hugging Face Spaces with calibrated SMOTE Random Forest probabilities.</li>
-                <li>Combines Open-Meteo live weather feeds with a 5-waypoint Leaflet sampler to project route-level risk across a 24-hour curve and 7×24 matrix.</li>
-                <li>Exposes an /explain endpoint and tabbed Model Card so users inspect per-feature drivers instead of treating risk scores as a black box.</li>
-              </ul>
-            </details>
-            <figure class="work-media">
-              <div class="media-chrome">
-                <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="chrome-url">aryan740.github.io/Traffic-Risk-AI</span>
-                <span class="work-zoom-hint">Click to expand ⤢</span>
-              </div>
-              <button class="work-media-btn" type="button" data-lightbox-src="https://raw.githubusercontent.com/aryan740/Traffic-Risk-AI/main/assets/traffic-risk-demo.gif" data-lightbox-caption="Live Open-Meteo weather auto-fill, 5-waypoint Leaflet route scan, and 7×24 risk heatmap." aria-label="Expand preview: Traffic Risk Intelligence">
+            <div class="work-card-actions">
+              <button class="case-study-btn" type="button" data-open-case="Traffic-Risk-AI" data-i18n="btn_case_study">Read case study →</button>
+            </div>
+            <figure class="work-media gallery-frame">
+              <button class="work-media-btn" type="button" data-open-case="Traffic-Risk-AI" aria-label="Open Traffic Risk Intelligence case study">
                 <img src="https://raw.githubusercontent.com/aryan740/Traffic-Risk-AI/main/assets/traffic-risk-demo.gif" alt="Traffic Risk Intelligence dashboard with live Open-Meteo weather, Leaflet route map, and 7x24 heatmap" loading="lazy" />
               </button>
               <figcaption class="work-media-caption">
                 <span>Live Open-Meteo weather auto-fill, 5-waypoint Leaflet route scan, and 7×24 risk heatmap.</span>
+                <span class="work-zoom-hint">View case study →</span>
               </figcaption>
             </figure>
           </div>
         </article>
       </div>
+
+      <!-- Functional Interactive Mini-Demo for Synapse -->
+      <section id="synapse-demo" class="mini-demo-section" aria-labelledby="miniDemoHeading">
+        <div class="mini-demo-head">
+          <div>
+            <p class="eyebrow" data-i18n="mini_eyebrow">Interactive Frontend Demo · Synapse State Engine</p>
+            <h3 id="miniDemoHeading" class="mini-demo-title" data-i18n="mini_title">Try Synapse’s task state, drag-and-drop &amp; keyboard controls</h3>
+            <p class="mini-demo-desc" data-i18n="mini_desc">
+              A live client-side simulation showing how Synapse manages column transitions, priority filtering, optimistic additions, and accessible keyboard movement without requiring workspace sign-in.
+            </p>
+          </div>
+          <button id="miniResetBtn" class="copy-btn" type="button" data-i18n="mini_reset">Reset board</button>
+        </div>
+
+        <div class="mini-toolbar">
+          <form id="miniAddForm" class="mini-add-form">
+            <label class="sr-only" for="miniTaskInput">Task title</label>
+            <input id="miniTaskInput" type="text" maxlength="64" placeholder="Add a sample task (e.g., Verify RLS policy)…" required />
+            <label class="sr-only" for="miniPrioritySelect">Priority</label>
+            <select id="miniPrioritySelect" aria-label="Task priority">
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <button type="submit" class="mini-add-btn" data-i18n="mini_add_btn">Add task</button>
+          </form>
+
+          <div class="mini-filters" role="toolbar" aria-label="Filter demo tasks by priority">
+            <button class="mini-filter-btn active" type="button" data-mini-filter="all" aria-pressed="true" data-i18n="filter_all">All</button>
+            <button class="mini-filter-btn" type="button" data-mini-filter="high" aria-pressed="false">High</button>
+            <button class="mini-filter-btn" type="button" data-mini-filter="medium" aria-pressed="false">Medium</button>
+            <button class="mini-filter-btn" type="button" data-mini-filter="low" aria-pressed="false">Low</button>
+          </div>
+        </div>
+
+        <div id="miniBoard" class="mini-board">
+          <div class="mini-col" data-col="todo">
+            <div class="mini-col-head">
+              <span data-i18n="col_todo">To Do</span>
+              <span class="mini-count" data-col-count="todo">0</span>
+            </div>
+            <div class="mini-col-list" data-col-list="todo" role="list" aria-label="To Do tasks"></div>
+          </div>
+
+          <div class="mini-col" data-col="in_progress">
+            <div class="mini-col-head">
+              <span data-i18n="col_progress">In Progress</span>
+              <span class="mini-count" data-col-count="in_progress">0</span>
+            </div>
+            <div class="mini-col-list" data-col-list="in_progress" role="list" aria-label="In Progress tasks"></div>
+          </div>
+
+          <div class="mini-col" data-col="done">
+            <div class="mini-col-head">
+              <span data-i18n="col_done">Done</span>
+              <span class="mini-count" data-col-count="done">0</span>
+            </div>
+            <div class="mini-col-list" data-col-list="done" role="list" aria-label="Done tasks"></div>
+          </div>
+        </div>
+
+        <p id="miniActionLog" class="mini-log" aria-live="polite">State log: Ready — drag any card or use ← / → controls to transition status.</p>
+      </section>
 
       <!-- Auto-Synced GitHub Activity & Repositories -->
       <div id="activity" class="sync-block" aria-live="polite">
@@ -383,7 +368,7 @@
         <div>
           <h2 data-i18n="nav_contact">Get in touch</h2>
           <p class="lead-sm" data-i18n="contact_note">
-            If you’re hiring for a frontend or full-stack role, or want to chat about a project, send a note here or reach out directly.
+            I’m currently available for software engineering and frontend roles (Class of 2027). Reach out directly or send a message below.
           </p>
           <ul class="contact-list">
             <li>
@@ -424,17 +409,26 @@
     </section>
   </main>
 
-  <!-- Quick Command Palette -->
-  <div id="cmdPalette" class="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick navigation command menu" hidden>
-    <div class="cmd-backdrop" data-cmd-close></div>
-    <div class="cmd-dialog">
-      <div class="cmd-input-row">
-        <span class="cmd-prompt" aria-hidden="true">/</span>
-        <input id="cmdInput" class="cmd-input" type="text" autocomplete="off" placeholder="Jump to project, theme, resume, or copy email…" />
-        <button id="cmdCloseBtn" class="cmd-esc" type="button" data-cmd-close>ESC</button>
+  <!-- Full-Height Case Study Drawer -->
+  <div id="caseStudyDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-backdrop" data-drawer-close></div>
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <span id="drawerKicker" class="drawer-kicker">01 · Case Study</span>
+          <h2 id="drawerTitle" class="drawer-title">Project Title</h2>
+        </div>
+        <button id="drawerCloseBtn" class="drawer-close" type="button" aria-label="Close case study drawer" data-drawer-close>Close (Esc)</button>
       </div>
-      <ul id="cmdList" class="cmd-list" role="listbox"></ul>
-    </div>
+
+      <div id="drawerBody" class="drawer-body"></div>
+
+      <div class="drawer-footer">
+        <button id="drawerPrevBtn" class="drawer-nav-btn" type="button">← Previous</button>
+        <div id="drawerLinks" class="drawer-footer-links"></div>
+        <button id="drawerNextBtn" class="drawer-nav-btn" type="button">Next →</button>
+      </div>
+    </aside>
   </div>
 
   <!-- Preview Lightbox -->
@@ -452,7 +446,7 @@
       <span>© <span id="year"></span> Aryan Goyat</span>
       <div class="footer-links">
         <a href="#work" data-i18n="nav_work">Work</a>
-        <a href="#stack" data-i18n="nav_stack">Stack</a>
+        <a href="#synapse-demo" data-i18n="nav_demo">Demo</a>
         <a href="resume.html" data-i18n="link_resume_plain">Resume</a>
         <a href="#contact" data-i18n="nav_contact">Contact</a>
       </div>

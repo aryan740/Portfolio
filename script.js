@@ -13,26 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', updateScrollProgress, { passive: true });
     updateScrollProgress();
 
-    // Live IST Clock in Workbench Card
-    const liveClock = document.getElementById('liveClock');
-    function updateIstClock() {
-        if (!liveClock) return;
-        try {
-            const now = new Date();
-            const timeStr = now.toLocaleTimeString('en-IN', {
-                timeZone: 'Asia/Kolkata',
-                hour: '2-digit',
-                minute: '2-digit',
-                hour12: false
-            });
-            liveClock.textContent = `Delhi NCR · ${timeStr} IST`;
-        } catch {
-            liveClock.textContent = 'Delhi NCR · IST';
-        }
-    }
-    updateIstClock();
-    setInterval(updateIstClock, 30000);
-
     // Mobile Menu Toggle
     const menuToggle = document.getElementById('menuToggle');
     const mobileNav = document.getElementById('mobileNav');
@@ -69,20 +49,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function toggleTheme() {
-        const isDark = html.getAttribute('data-theme') === 'dark';
-        const nextTheme = isDark ? 'light' : 'dark';
-        html.setAttribute('data-theme', nextTheme);
-        localStorage.setItem('portfolio_theme', nextTheme);
-        syncThemeUI();
-    }
-
     const savedTheme = localStorage.getItem('portfolio_theme');
     html.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
     syncThemeUI();
 
     if (themeToggle) {
-        themeToggle.addEventListener('click', toggleTheme);
+        themeToggle.addEventListener('click', () => {
+            const isDark = html.getAttribute('data-theme') === 'dark';
+            const nextTheme = isDark ? 'light' : 'dark';
+            html.setAttribute('data-theme', nextTheme);
+            localStorage.setItem('portfolio_theme', nextTheme);
+            syncThemeUI();
+        });
     }
 
     // Project Filtering
@@ -112,153 +90,98 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    function jumpToProject(repoName) {
-        applyFilter('all');
-        const target = document.getElementById(`proj-${repoName}`) ||
-            document.querySelector(`.work-item[data-repo="${repoName}"]`);
-        if (!target) return;
-        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        target.classList.add('is-highlighted');
-        setTimeout(() => target.classList.remove('is-highlighted'), 1400);
-    }
-
-    // Workbench Tabs & Quick Jump
-    const wbTabs = document.querySelectorAll('[data-wb-tab]');
-    const wbPanels = document.querySelectorAll('[data-wb-panel]');
-    wbTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            const targetName = tab.getAttribute('data-wb-tab');
-            wbTabs.forEach(t => {
-                const active = t.getAttribute('data-wb-tab') === targetName;
-                t.classList.toggle('active', active);
-                t.setAttribute('aria-selected', String(active));
-            });
-            wbPanels.forEach(panel => {
-                if (panel.getAttribute('data-wb-panel') === targetName) {
-                    panel.removeAttribute('hidden');
-                } else {
-                    panel.setAttribute('hidden', '');
-                }
-            });
-        });
-    });
-
-    document.querySelectorAll('[data-jump-repo]').forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            jumpToProject(link.getAttribute('data-jump-repo'));
-        });
-    });
-
-    // Preview Lightbox
-    const lightbox = document.getElementById('mediaLightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxCaption = document.getElementById('lightboxCaption');
-    let lastLightboxTrigger = null;
-
-    function openLightbox(src, alt, caption, triggerEl) {
-        if (!lightbox || !lightboxImg) return;
-        lastLightboxTrigger = triggerEl || document.activeElement;
-        lightboxImg.src = src;
-        lightboxImg.alt = alt || '';
-        if (lightboxCaption) lightboxCaption.textContent = caption || '';
-        lightbox.removeAttribute('hidden');
-        document.body.style.overflow = 'hidden';
-        const closeBtn = document.getElementById('lightboxCloseBtn');
-        if (closeBtn) closeBtn.focus();
-    }
-
-    function closeLightbox() {
-        if (!lightbox || lightbox.hasAttribute('hidden')) return;
-        lightbox.setAttribute('hidden', '');
-        if (lightboxImg) lightboxImg.src = '';
-        document.body.style.overflow = '';
-        if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
-            lastLightboxTrigger.focus();
-        }
-    }
-
-    if (lightbox) {
-        lightbox.querySelectorAll('[data-lightbox-close]').forEach(el => {
-            el.addEventListener('click', closeLightbox);
+    // Email Copy Buttons (Hero + Contact)
+    function bindCopyButton(btn) {
+        if (!btn) return;
+        btn.addEventListener('click', async () => {
+            const email = btn.getAttribute('data-email') || 'aryangoyat2004@gmail.com';
+            try {
+                await navigator.clipboard.writeText(email);
+                btn.textContent = currentLang === 'de' ? 'Kopiert' : 'Copied!';
+            } catch {
+                btn.textContent = email;
+            }
+            setTimeout(() => {
+                btn.textContent = translations[currentLang].copy_btn || 'Copy';
+            }, 2200);
         });
     }
-
-    function bindMediaLightboxes(scopeEl) {
-        (scopeEl || document).querySelectorAll('.work-media-btn').forEach(btn => {
-            if (btn.dataset.lightboxBound) return;
-            btn.dataset.lightboxBound = 'true';
-            btn.addEventListener('click', () => {
-                const img = btn.querySelector('img');
-                const src = img?.getAttribute('src') || btn.getAttribute('data-lightbox-src');
-                const alt = img?.getAttribute('alt') || '';
-                const caption = btn.getAttribute('data-lightbox-caption') || '';
-                if (src) openLightbox(src, alt, caption, btn);
-            });
-        });
-    }
-    bindMediaLightboxes(document);
-
-    // One-click Email Copy
-    const copyEmailBtn = document.getElementById('copyEmailBtn');
-    async function copyEmailToClipboard() {
-        const email = copyEmailBtn?.getAttribute('data-email') || 'aryangoyat2004@gmail.com';
-        try {
-            await navigator.clipboard.writeText(email);
-            if (copyEmailBtn) copyEmailBtn.textContent = currentLang === 'de' ? 'Kopiert' : 'Copied!';
-        } catch {
-            if (copyEmailBtn) copyEmailBtn.textContent = email;
-        }
-        setTimeout(() => {
-            if (copyEmailBtn) copyEmailBtn.textContent = translations[currentLang].copy_btn || 'Copy';
-        }, 2200);
-    }
-    if (copyEmailBtn) {
-        copyEmailBtn.addEventListener('click', copyEmailToClipboard);
-    }
+    bindCopyButton(document.getElementById('copyEmailBtn'));
+    bindCopyButton(document.getElementById('heroCopyEmailBtn'));
 
     // EN / DE Translations
     const langToggle = document.getElementById('langToggle');
 
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function formatInlineCode(str) {
+        return escapeHtml(str).replace(/`([^`]+)`/g, '<code>$1</code>');
+    }
+
+    function buildHeroHeadlineHtml(lang, plainHeadline) {
+        const phraseEn = 'thoughtful web tools';
+        const phraseDe = 'klare, schnelle Web-Tools';
+        const svg = '<svg viewBox="0 0 260 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 62 4, 178 3, 257 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>';
+
+        if (lang === 'en' && plainHeadline.includes(phraseEn)) {
+            return escapeHtml(plainHeadline).replace(
+                phraseEn,
+                `<span class="ink-underline">${phraseEn}${svg}</span>`
+            );
+        }
+        if (lang === 'de' && plainHeadline.includes(phraseDe)) {
+            return escapeHtml(plainHeadline).replace(
+                phraseDe,
+                `<span class="ink-underline">${phraseDe}${svg}</span>`
+            );
+        }
+        return escapeHtml(plainHeadline);
+    }
+
     const translations = {
         en: {
             nav_work: "Selected Work",
+            nav_demo: "Interactive Demo",
             nav_stack: "Stack & Tools",
             nav_edu: "Education",
+            nav_resume: "Resume",
             nav_contact: "Get in touch",
-            cmd_label: "Jump",
-            hero_location: "Delhi NCR, India · B.Tech CSE @ SRMIST",
-            hero_title: "I’m Aryan — a frontend & full-stack developer building thoughtful web tools.",
-            hero_desc: "I focus on fast, maintainable interfaces in React and Tailwind CSS, backed by PostgreSQL, Supabase, and FastAPI. Currently building interactive data apps and open to software engineering and frontend roles.",
+            hero_location: "Delhi NCR, India · B.Tech CSE @ SRMIST · Open to SWE & Frontend Roles",
+            hero_title_raw: "I’m Aryan — a frontend & full-stack developer building thoughtful web tools.",
+            hero_desc: "I build fast, maintainable interfaces with React and Tailwind CSS, backed by PostgreSQL, Supabase, and FastAPI. Currently a B.Tech CSE student (Class of 2027, CGPA 9.42) seeking software engineering and frontend opportunities.",
             btn_work: "View selected work",
-            link_resume: "Resume ↗",
+            link_resume: "Resume / CV ↗",
             link_resume_plain: "View & Print CV ↗",
+            work_subtitle: "Open any case study for architecture, decisions, and lessons learned.",
             filter_all: "All",
-            arch_toggle: "Architecture & engineering notes",
-            zoom_hint: "Click to expand ⤢",
+            btn_case_study: "Read case study →",
+            btn_try_mini: "Try interactive mini-demo ↓",
+            zoom_hint: "View case study →",
             copy_btn: "Copy",
-            wb_tab_index: "Index",
-            wb_tab_pulse: "GitHub",
-            wb_tab_notes: "Shortcuts",
-            wb_index_caption: "Flagship builds — click to jump:",
-            wb_cmd_open: "Open ⌘K →",
-            wb_pulse_caption: "Recent GitHub repository activity",
-            wb_see_feed: "Feed ↓",
-            wb_notes_caption: "Quick navigation & tools:",
-            wb_key_palette: "Command palette",
-            wb_key_theme: "Toggle Warm Light / Dark",
-            wb_key_lang: "Switch EN / DE",
-            wb_key_zoom: "Expand live demo preview",
-            wb_role_fit: "Open to SWE & Frontend",
-            proj_synapse_html: "Multi-tenant Kanban board for teams to organize tasks across five columns with live database sync via Supabase Realtime. Supports drag-and-drop, touch drag, keyboard navigation, invite links (<code>?join=</code>), role permissions (admin, manager, employee), checklists, comments, trash recovery, and CSV/JSON timeline exports.",
-            proj_shipoptima_html: "Decision-support freight workbench calibrated for Indian corridors departing the Delhi NCR hub. Models upfront freight fees vs. hourly SLA breach penalties on an interactive 36-state/UT India map (<code>d3-geo</code> + TopoJSON), with a penalty breakeven curve, OSRM road routing, IATA volumetric billing, and 10 Vitest unit tests in CI.",
-            proj_traffic_html: "Installable predictive traffic telemetry PWA hosted on GitHub Pages calling a containerized FastAPI + Scikit-Learn API on Hugging Face Spaces. Features live Open-Meteo weather auto-fill, a 5-waypoint Leaflet Route Risk Analyzer, 24-hour risk curve, 7×24 weekly heatmap, and a tabbed Model Card with calibration and <code>/explain</code> support.",
+            mini_eyebrow: "Interactive Frontend Demo · Synapse State Engine",
+            mini_title: "Try Synapse’s task state, drag-and-drop & keyboard controls",
+            mini_desc: "A live client-side simulation showing how Synapse manages column transitions, priority filtering, optimistic additions, and accessible keyboard movement without requiring workspace sign-in.",
+            mini_reset: "Reset board",
+            mini_add_btn: "Add task",
+            col_todo: "To Do",
+            col_progress: "In Progress",
+            col_done: "Done",
+            proj_synapse_html: "Multi-tenant Kanban board for teams to track work across five columns with live Supabase Realtime sync, role-based access control, checklists, soft-delete recovery, and CSV/JSON exports.",
+            proj_shipoptima_html: "Freight decision-support workbench calibrated for Indian corridors departing Delhi NCR. Compares upfront carrier freight fees against expected SLA breach penalties on a 36-state/UT d3-geo map.",
+            proj_traffic_html: "Installable predictive traffic telemetry PWA on GitHub Pages backed by a Dockerized FastAPI + Scikit-Learn service on Hugging Face Spaces, featuring Open-Meteo weather auto-fill, 5-waypoint Leaflet routing, and /explain attribution.",
             sec_activity: "Recent GitHub Activity",
             sec_feed: "Commits & Contributions",
             sec_more_repos: "Repository & Sync Status",
             browse_repos: "Browse all repositories on GitHub ↗",
             sec_languages: "Spoken Languages",
-            contact_note: "If you’re hiring for a frontend or full-stack role, or want to chat about a project, send a note here or reach out directly.",
+            contact_note: "I’m currently available for software engineering and frontend roles (Class of 2027). Reach out directly or send a message below.",
             form_name: "Name",
             form_email: "Email",
             form_message: "Message",
@@ -266,42 +189,40 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         de: {
             nav_work: "Ausgewählte Projekte",
+            nav_demo: "Interaktive Demo",
             nav_stack: "Stack & Tools",
             nav_edu: "Ausbildung",
+            nav_resume: "Lebenslauf",
             nav_contact: "Kontakt",
-            cmd_label: "Menü",
-            hero_location: "Delhi NCR, Indien · B.Tech CSE @ SRMIST",
-            hero_title: "Ich bin Aryan — Frontend- & Full-Stack-Entwickler für klare, schnelle Web-Tools.",
-            hero_desc: "Mein Fokus liegt auf wartbaren Interfaces mit React und Tailwind CSS, kombiniert mit PostgreSQL, Supabase und FastAPI. Derzeit offen für Software-Engineering- und Frontend-Rollen.",
+            hero_location: "Delhi NCR, Indien · B.Tech CSE @ SRMIST · Offen für SWE- & Frontend-Rollen",
+            hero_title_raw: "Ich bin Aryan — Frontend- & Full-Stack-Entwickler für klare, schnelle Web-Tools.",
+            hero_desc: "Ich entwickle schnelle, wartbare Interfaces mit React und Tailwind CSS, kombiniert mit PostgreSQL, Supabase und FastAPI. Derzeit B.Tech-CSE-Student (Abschluss 2027, CGPA 9,42) auf der Suche nach Software-Engineering- und Frontend-Rollen.",
             btn_work: "Projekte ansehen",
             link_resume: "Lebenslauf ↗",
             link_resume_plain: "Lebenslauf / Drucken ↗",
+            work_subtitle: "Öffnen Sie eine Fallstudie für Architektur, Entscheidungen und Erkenntnisse.",
             filter_all: "Alle",
-            arch_toggle: "Architektur & technische Details",
-            zoom_hint: "Vergrößern ⤢",
+            btn_case_study: "Fallstudie öffnen →",
+            btn_try_mini: "Interaktive Demo testen ↓",
+            zoom_hint: "Fallstudie →",
             copy_btn: "Kopieren",
-            wb_tab_index: "Index",
-            wb_tab_pulse: "GitHub",
-            wb_tab_notes: "Tasten",
-            wb_index_caption: "Hauptprojekte — direkt springen:",
-            wb_cmd_open: "Öffne ⌘K →",
-            wb_pulse_caption: "Aktuelle GitHub-Aktivität",
-            wb_see_feed: "Feed ↓",
-            wb_notes_caption: "Schnellnavigation & Tools:",
-            wb_key_palette: "Befehlsmenü öffnen",
-            wb_key_theme: "Hell / Dunkel wechseln",
-            wb_key_lang: "Sprache EN / DE wechseln",
-            wb_key_zoom: "Demo-Vorschau vergrößern",
-            wb_role_fit: "Offen für SWE & Frontend",
-            proj_synapse_html: "Mandantenfähiges Kanban-Board für Teams mit fünf Spalten und Live-Synchronisierung über Supabase Realtime. Unterstützt Drag-and-Drop, Touch, Tastaturnavigation, Einladungslinks (<code>?join=</code>), Rollenrechte, Checklisten, Kommentare, Papierkorb-Wiederherstellung und CSV/JSON-Export.",
-            proj_shipoptima_html: "Logistik-Entscheidungstool für indische Korridore ab Delhi NCR. Vergleicht Frachtkosten und erwartete SLA-Verzugsstrafen auf einer interaktiven 36-Staaten-Karte (<code>d3-geo</code> + TopoJSON) inklusive Break-Even-Kurve, OSRM-Routing, IATA-Volumengewicht und 10 Vitest-Tests.",
-            proj_traffic_html: "Installierbare Traffic-Risk-PWA auf GitHub Pages mit containerisierter FastAPI- & Scikit-Learn-API auf Hugging Face Spaces. Bietet Live-Wetter über Open-Meteo, einen 5-Wegpunkte-Leaflet-Routen-Analyzer, 24h-Risikokurve, 7×24-Wochen-Heatmap und eine Model Card mit Kalibrierung.",
+            mini_eyebrow: "Interaktive Frontend-Demo · Synapse State Engine",
+            mini_title: "Synapse-Statuswechsel, Drag-and-Drop & Tastatursteuerung testen",
+            mini_desc: "Eine clientseitige Simulation, die Spaltenwechsel, Prioritätsfilter, neue Aufgaben und barrierefreie Tastatursteuerung direkt im Browser zeigt.",
+            mini_reset: "Zurücksetzen",
+            mini_add_btn: "Hinzufügen",
+            col_todo: "Offen",
+            col_progress: "In Arbeit",
+            col_done: "Erledigt",
+            proj_synapse_html: "Mandantenfähiges Kanban-Board für Teams mit fünf Spalten, Supabase-Realtime-Synchronisierung, rollenbasierter Zugriffskontrolle, Checklisten, Papierkorb-Wiederherstellung und CSV/JSON-Export.",
+            proj_shipoptima_html: "Logistik-Entscheidungstool für indische Korridore ab Delhi NCR. Vergleicht Frachtkosten und erwartete SLA-Verzugsstrafen auf einer interaktiven 36-Staaten-Karte mit d3-geo.",
+            proj_traffic_html: "Installierbare Traffic-Risk-PWA auf GitHub Pages mit containerisierter FastAPI- & Scikit-Learn-API auf Hugging Face Spaces inklusive Open-Meteo-Livewetter, Leaflet-Routen-Scan und /explain-Erklärbarkeit.",
             sec_activity: "Aktuelle GitHub-Aktivität",
             sec_feed: "Commits & Beiträge",
             sec_more_repos: "Repository- & Sync-Status",
             browse_repos: "Alle Repositories auf GitHub ansehen ↗",
             sec_languages: "Sprachen",
-            contact_note: "Wenn Sie für eine Frontend- oder Full-Stack-Position suchen oder über ein Projekt sprechen möchten, schreiben Sie mir gern hier oder direkt per E-Mail.",
+            contact_note: "Ich bin offen für Software-Engineering- und Frontend-Rollen (Abschluss 2027). Schreiben Sie mir gern direkt oder über das Formular.",
             form_name: "Name",
             form_email: "E-Mail",
             form_message: "Nachricht",
@@ -317,16 +238,479 @@ document.addEventListener('DOMContentLoaded', () => {
     let latestSyncMode = 'actions';
     let latestFeaturedSet = new Set(['Kanban-Project', 'ship-optima', 'Traffic-Risk-AI']);
 
-    // Helpers
-    function escapeHtml(str) {
-        return String(str || '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
+    // Preview Lightbox
+    const lightbox = document.getElementById('mediaLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    let lastLightboxTrigger = null;
+
+    function openLightbox(src, alt, caption, triggerEl) {
+        if (!lightbox || !lightboxImg) return;
+        lastLightboxTrigger = triggerEl || document.activeElement;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || '';
+        if (lightboxCaption) lightboxCaption.textContent = caption || '';
+        lightbox.removeAttribute('hidden');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('lightboxCloseBtn')?.focus();
     }
 
+    function closeLightbox() {
+        if (!lightbox || lightbox.hasAttribute('hidden')) return;
+        lightbox.setAttribute('hidden', '');
+        if (lightboxImg) lightboxImg.src = '';
+        if (!caseDrawer || caseDrawer.hasAttribute('hidden')) {
+            document.body.style.overflow = '';
+        }
+        if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+            lastLightboxTrigger.focus();
+        }
+    }
+
+    if (lightbox) {
+        lightbox.querySelectorAll('[data-lightbox-close]').forEach(el => {
+            el.addEventListener('click', closeLightbox);
+        });
+    }
+
+    // Full-Height Case Study Drawer
+    const caseDrawer = document.getElementById('caseStudyDrawer');
+    const drawerKicker = document.getElementById('drawerKicker');
+    const drawerTitle = document.getElementById('drawerTitle');
+    const drawerBody = document.getElementById('drawerBody');
+    const drawerLinks = document.getElementById('drawerLinks');
+    const drawerPrevBtn = document.getElementById('drawerPrevBtn');
+    const drawerNextBtn = document.getElementById('drawerNextBtn');
+    let activeDrawerRepo = null;
+    let lastDrawerTrigger = null;
+
+    const FALLBACK_PROJECTS = [
+        {
+            repo: 'Kanban-Project',
+            title: { en: 'Synapse — Real-Time Team Kanban Board', de: 'Synapse — Echtzeit-Kanban-Board für Teams' },
+            stack: 'React 19 · Tailwind CSS · Supabase · Vite',
+            liveUrl: 'https://aryan740.github.io/Kanban-Project/',
+            liveLabel: { en: 'Live app (sign-in required)', de: 'Live-App (Anmeldung nötig)' },
+            repoUrl: 'https://github.com/aryan740/Kanban-Project',
+            demoGif: 'assets/synapse-demo.gif',
+            demoAlt: 'Synapse Kanban board demo moving a task between columns and filtering by priority',
+            caseStudy: {
+                en: {
+                    problem: 'Small engineering teams need workspace separation and granular role controls without enterprise tracker overhead.',
+                    contribution: 'Built the React 19 UI, Supabase RLS & Realtime synchronization, role-aware modal logic, and soft-delete trash recovery.',
+                    stackDetails: 'React 19, Vite, Tailwind CSS, Supabase Auth, PostgreSQL (RLS), Supabase Realtime.',
+                    architecture: ['TaskContext normalizes org tasks and merges Realtime payloads.', 'Database RLS enforces tenant scoping across org IDs.'],
+                    decisions: ['Made soft deletes optimistic while updating `is_deleted` and `task_logs` concurrently.'],
+                    functionalityLearnings: 'Learned how optimistic UI updates interact with Postgres Realtime echoes.'
+                }
+            }
+        }
+    ];
+
+    function getFeaturedList() {
+        return (loadedProfile?.featuredProjects && loadedProfile.featuredProjects.length > 0)
+            ? loadedProfile.featuredProjects
+            : FALLBACK_PROJECTS;
+    }
+
+    function renderDrawerContent(repoName) {
+        const list = getFeaturedList();
+        const idx = list.findIndex(p => p.repo === repoName);
+        if (idx === -1) return;
+        const proj = list[idx];
+        activeDrawerRepo = proj.repo;
+
+        const num = String(idx + 1).padStart(2, '0');
+        const title = typeof proj.title === 'object' ? (proj.title[currentLang] || proj.title.en) : (proj.title || '');
+        const liveLabel = typeof proj.liveLabel === 'object' ? (proj.liveLabel[currentLang] || proj.liveLabel.en) : (proj.liveLabel || 'Live demo');
+        const cs = (proj.caseStudy && (proj.caseStudy[currentLang] || proj.caseStudy.en)) || {};
+
+        const labels = currentLang === 'de'
+            ? {
+                kicker: 'Fallstudie',
+                problem: '1. Das reale Problem',
+                contribution: '2. Mein Beitrag',
+                stack: '3. Technologie-Stack',
+                arch: '4. Systemarchitektur',
+                decisions: '5. Technische Entscheidungen & Herausforderungen',
+                learnings: '6. Funktionalität & Erkenntnisse',
+                demoLink: 'Interaktive Demo im Portfolio ↓',
+                prev: '← Vorheriges',
+                next: 'Nächstes →'
+            }
+            : {
+                kicker: 'Case Study',
+                problem: '1. The Real-World Problem',
+                contribution: '2. My Contribution',
+                stack: '3. Technology Stack',
+                arch: '4. System Architecture',
+                decisions: '5. Technical Decisions & Challenges',
+                learnings: '6. Actual Functionality & Learnings',
+                demoLink: 'Try Synapse mini-demo ↓',
+                prev: '← Previous',
+                next: 'Next →'
+            };
+
+        if (drawerKicker) drawerKicker.textContent = `${num} · ${labels.kicker} · ${proj.stack}`;
+        if (drawerTitle) drawerTitle.textContent = title;
+        if (drawerPrevBtn) drawerPrevBtn.textContent = labels.prev;
+        if (drawerNextBtn) drawerNextBtn.textContent = labels.next;
+
+        if (drawerBody) {
+            const archHtml = Array.isArray(cs.architecture)
+                ? `<ul>${cs.architecture.map(item => `<li>${formatInlineCode(item)}</li>`).join('')}</ul>`
+                : `<p>${formatInlineCode(cs.architecture || '')}</p>`;
+
+            const decHtml = Array.isArray(cs.decisions)
+                ? `<ul>${cs.decisions.map(item => `<li>${formatInlineCode(item)}</li>`).join('')}</ul>`
+                : `<p>${formatInlineCode(cs.decisions || '')}</p>`;
+
+            drawerBody.innerHTML = `
+              ${proj.demoGif ? `
+              <div class="drawer-preview">
+                <button class="work-media-btn" type="button" id="drawerZoomPreview" aria-label="Expand preview image">
+                  <img src="${escapeHtml(proj.demoGif)}" alt="${escapeHtml(proj.demoAlt || title)}" />
+                </button>
+              </div>` : ''}
+
+              <section class="drawer-section">
+                <h3>${escapeHtml(labels.problem)}</h3>
+                <p>${formatInlineCode(cs.problem || '')}</p>
+              </section>
+
+              <section class="drawer-section">
+                <h3>${escapeHtml(labels.contribution)}</h3>
+                <p>${formatInlineCode(cs.contribution || '')}</p>
+              </section>
+
+              <section class="drawer-section">
+                <h3>${escapeHtml(labels.stack)}</h3>
+                <p>${formatInlineCode(cs.stackDetails || proj.stack || '')}</p>
+              </section>
+
+              <section class="drawer-section">
+                <h3>${escapeHtml(labels.arch)}</h3>
+                ${archHtml}
+              </section>
+
+              <section class="drawer-section">
+                <h3>${escapeHtml(labels.decisions)}</h3>
+                ${decHtml}
+              </section>
+
+              <section class="drawer-section">
+                <h3>${escapeHtml(labels.learnings)}</h3>
+                <p>${formatInlineCode(cs.functionalityLearnings || '')}</p>
+              </section>
+            `;
+
+            const zoomBtn = document.getElementById('drawerZoomPreview');
+            if (zoomBtn) {
+                const img = zoomBtn.querySelector('img');
+                if (proj.fallbackGif && img) {
+                    img.addEventListener('error', () => {
+                        if (img.getAttribute('src') !== proj.fallbackGif) {
+                            img.setAttribute('src', proj.fallbackGif);
+                        }
+                    }, { once: true });
+                }
+                zoomBtn.addEventListener('click', () => {
+                    const caption = proj.caption ? (proj.caption[currentLang] || proj.caption.en) : title;
+                    openLightbox(img?.getAttribute('src') || proj.demoGif, proj.demoAlt || title, caption, zoomBtn);
+                });
+            }
+            drawerBody.scrollTop = 0;
+        }
+
+        if (drawerLinks) {
+            const demoAnchor = proj.repo === 'Kanban-Project'
+                ? `<button type="button" id="drawerJumpDemo">${escapeHtml(labels.demoLink)}</button>`
+                : '';
+            drawerLinks.innerHTML = `
+              ${proj.liveUrl ? `<a href="${escapeHtml(proj.liveUrl)}" target="_blank" rel="noopener">${escapeHtml(liveLabel)} ↗</a>` : ''}
+              ${proj.repoUrl ? `<a href="${escapeHtml(proj.repoUrl)}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
+              ${demoAnchor}
+            `;
+            document.getElementById('drawerJumpDemo')?.addEventListener('click', () => {
+                closeCaseDrawer();
+                document.getElementById('synapse-demo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        }
+    }
+
+    function openCaseDrawer(repoName, triggerEl) {
+        if (!caseDrawer) return;
+        lastDrawerTrigger = triggerEl || document.activeElement;
+        renderDrawerContent(repoName);
+        caseDrawer.removeAttribute('hidden');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('drawerCloseBtn')?.focus();
+    }
+
+    function closeCaseDrawer() {
+        if (!caseDrawer || caseDrawer.hasAttribute('hidden')) return;
+        caseDrawer.setAttribute('hidden', '');
+        activeDrawerRepo = null;
+        document.body.style.overflow = '';
+        if (lastDrawerTrigger && typeof lastDrawerTrigger.focus === 'function') {
+            lastDrawerTrigger.focus();
+        }
+    }
+
+    if (caseDrawer) {
+        caseDrawer.querySelectorAll('[data-drawer-close]').forEach(el => {
+            el.addEventListener('click', closeCaseDrawer);
+        });
+        drawerPrevBtn?.addEventListener('click', () => {
+            const list = getFeaturedList();
+            const i = list.findIndex(p => p.repo === activeDrawerRepo);
+            const prevIdx = (i - 1 + list.length) % list.length;
+            renderDrawerContent(list[prevIdx].repo);
+        });
+        drawerNextBtn?.addEventListener('click', () => {
+            const list = getFeaturedList();
+            const i = list.findIndex(p => p.repo === activeDrawerRepo);
+            const nextIdx = (i + 1) % list.length;
+            renderDrawerContent(list[nextIdx].repo);
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (lightbox && !lightbox.hasAttribute('hidden')) {
+                closeLightbox();
+                return;
+            }
+            if (caseDrawer && !caseDrawer.hasAttribute('hidden')) {
+                closeCaseDrawer();
+            }
+        }
+    });
+
+    function bindCaseTriggers(scopeEl) {
+        (scopeEl || document).querySelectorAll('[data-open-case]').forEach(btn => {
+            if (btn.dataset.caseBound) return;
+            btn.dataset.caseBound = 'true';
+            btn.addEventListener('click', () => {
+                openCaseDrawer(btn.getAttribute('data-open-case'), btn);
+            });
+        });
+    }
+    bindCaseTriggers(document);
+
+    // Interactive Synapse Mini-Demo (3 columns, drag-and-drop, keyboard moves, priority filter)
+    const MINI_STORAGE_KEY = 'synapse_mini_demo_v1';
+    const DEFAULT_MINI_TASKS = [
+        { id: 't1', title: 'Enforce org_id scope in RLS', priority: 'high', status: 'todo' },
+        { id: 't2', title: 'Add keyboard arrow card controls', priority: 'medium', status: 'todo' },
+        { id: 't3', title: 'Filter deleted UPDATE echoes in Realtime', priority: 'high', status: 'in_progress' },
+        { id: 't4', title: 'Export task timeline to CSV', priority: 'low', status: 'done' }
+    ];
+
+    function loadMiniTasks() {
+        try {
+            const raw = sessionStorage.getItem(MINI_STORAGE_KEY);
+            if (!raw) return DEFAULT_MINI_TASKS.map(t => ({ ...t }));
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_MINI_TASKS.map(t => ({ ...t }));
+        } catch {
+            return DEFAULT_MINI_TASKS.map(t => ({ ...t }));
+        }
+    }
+
+    let miniTasks = loadMiniTasks();
+    let miniFilter = 'all';
+    let draggedTaskId = null;
+
+    const miniLogEl = document.getElementById('miniActionLog');
+    const colOrder = ['todo', 'in_progress', 'done'];
+    const colNames = {
+        en: { todo: 'To Do', in_progress: 'In Progress', done: 'Done' },
+        de: { todo: 'Offen', in_progress: 'In Arbeit', done: 'Erledigt' }
+    };
+
+    function saveMiniTasks() {
+        try {
+            sessionStorage.setItem(MINI_STORAGE_KEY, JSON.stringify(miniTasks));
+        } catch {
+            // Ignore storage restrictions
+        }
+    }
+
+    function logMiniAction(msg) {
+        if (miniLogEl) miniLogEl.textContent = `${currentLang === 'de' ? 'Status-Log' : 'State log'}: ${msg}`;
+    }
+
+    function moveMiniTask(id, nextStatus) {
+        const task = miniTasks.find(t => t.id === id);
+        if (!task || task.status === nextStatus) return;
+        const prev = task.status;
+        task.status = nextStatus;
+        saveMiniTasks();
+        renderMiniBoard();
+        const names = colNames[currentLang] || colNames.en;
+        logMiniAction(`"${task.title}" · ${names[prev]} → ${names[nextStatus]}`);
+    }
+
+    function removeMiniTask(id) {
+        const task = miniTasks.find(t => t.id === id);
+        if (!task) return;
+        miniTasks = miniTasks.filter(t => t.id !== id);
+        saveMiniTasks();
+        renderMiniBoard();
+        logMiniAction(currentLang === 'de' ? `Aufgabe entfernt: "${task.title}"` : `Removed "${task.title}"`);
+    }
+
+    function renderMiniBoard() {
+        const lists = {
+            todo: document.querySelector('[data-col-list="todo"]'),
+            in_progress: document.querySelector('[data-col-list="in_progress"]'),
+            done: document.querySelector('[data-col-list="done"]')
+        };
+
+        colOrder.forEach(status => {
+            const container = lists[status];
+            const countBadge = document.querySelector(`[data-col-count="${status}"]`);
+            if (!container) return;
+
+            const matching = miniTasks.filter(t =>
+                t.status === status && (miniFilter === 'all' || t.priority === miniFilter)
+            );
+            if (countBadge) countBadge.textContent = String(matching.length);
+
+            if (matching.length === 0) {
+                container.innerHTML = `<p class="mini-empty-col">${currentLang === 'de' ? 'Keine Aufgaben' : 'No matching tasks'}</p>`;
+                return;
+            }
+
+            const idxCol = colOrder.indexOf(status);
+            const canLeft = idxCol > 0;
+            const canRight = idxCol < colOrder.length - 1;
+
+            container.innerHTML = matching.map(task => `
+              <article class="mini-task" role="listitem" draggable="true" data-task-id="${escapeHtml(task.id)}">
+                <div class="mini-task-top">
+                  <p class="mini-task-title">${escapeHtml(task.title)}</p>
+                  <button class="mini-ctrl-btn" type="button" data-task-remove="${escapeHtml(task.id)}" aria-label="Delete ${escapeHtml(task.title)}" title="Delete">×</button>
+                </div>
+                <div class="mini-task-foot">
+                  <span class="mini-priority" data-priority="${escapeHtml(task.priority)}">${escapeHtml(task.priority)}</span>
+                  <div class="mini-task-controls">
+                    <button class="mini-ctrl-btn" type="button" data-task-move="${escapeHtml(task.id)}" data-dir="-1" ${canLeft ? '' : 'disabled'} aria-label="Move ${escapeHtml(task.title)} left">←</button>
+                    <button class="mini-ctrl-btn" type="button" data-task-move="${escapeHtml(task.id)}" data-dir="1" ${canRight ? '' : 'disabled'} aria-label="Move ${escapeHtml(task.title)} right">→</button>
+                  </div>
+                </div>
+              </article>
+            `).join('');
+        });
+
+        document.querySelectorAll('.mini-task').forEach(card => {
+            card.addEventListener('dragstart', (e) => {
+                draggedTaskId = card.getAttribute('data-task-id');
+                if (e.dataTransfer) {
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text/plain', draggedTaskId || '');
+                }
+            });
+            card.addEventListener('dragend', () => {
+                draggedTaskId = null;
+                document.querySelectorAll('.mini-col').forEach(c => c.classList.remove('is-drop-target'));
+            });
+        });
+
+        document.querySelectorAll('[data-task-move]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.getAttribute('data-task-move');
+                const dir = Number(btn.getAttribute('data-dir'));
+                const task = miniTasks.find(t => t.id === id);
+                if (!task) return;
+                const nextIdx = colOrder.indexOf(task.status) + dir;
+                if (nextIdx >= 0 && nextIdx < colOrder.length) {
+                    moveMiniTask(id, colOrder[nextIdx]);
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-task-remove]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                removeMiniTask(btn.getAttribute('data-task-remove'));
+            });
+        });
+    }
+
+    document.querySelectorAll('.mini-col').forEach(colEl => {
+        const colStatus = colEl.getAttribute('data-col');
+        colEl.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            colEl.classList.add('is-drop-target');
+        });
+        colEl.addEventListener('dragleave', () => {
+            colEl.classList.remove('is-drop-target');
+        });
+        colEl.addEventListener('drop', (e) => {
+            e.preventDefault();
+            colEl.classList.remove('is-drop-target');
+            const id = draggedTaskId || e.dataTransfer?.getData('text/plain');
+            if (id && colStatus) moveMiniTask(id, colStatus);
+        });
+    });
+
+    document.querySelectorAll('[data-mini-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            miniFilter = btn.getAttribute('data-mini-filter') || 'all';
+            document.querySelectorAll('[data-mini-filter]').forEach(b => {
+                const active = b === btn;
+                b.classList.toggle('active', active);
+                b.setAttribute('aria-pressed', String(active));
+            });
+            renderMiniBoard();
+            logMiniAction(currentLang === 'de' ? `Prioritätsfilter: ${miniFilter}` : `Priority filter set to "${miniFilter}"`);
+        });
+    });
+
+    document.getElementById('miniAddForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('miniTaskInput');
+        const prio = document.getElementById('miniPrioritySelect');
+        const title = input?.value.trim();
+        if (!title) return;
+        const priority = prio?.value || 'medium';
+        miniTasks.unshift({
+            id: `t_${Date.now()}`,
+            title,
+            priority,
+            status: 'todo'
+        });
+        saveMiniTasks();
+        if (miniFilter !== 'all' && miniFilter !== priority) {
+            miniFilter = 'all';
+            document.querySelectorAll('[data-mini-filter]').forEach(b => {
+                const active = b.getAttribute('data-mini-filter') === 'all';
+                b.classList.toggle('active', active);
+                b.setAttribute('aria-pressed', String(active));
+            });
+        }
+        renderMiniBoard();
+        if (input) input.value = '';
+        logMiniAction(currentLang === 'de' ? `Hinzugefügt: "${title}"` : `Added "${title}" to To Do`);
+    });
+
+    document.getElementById('miniResetBtn')?.addEventListener('click', () => {
+        miniTasks = DEFAULT_MINI_TASKS.map(t => ({ ...t }));
+        miniFilter = 'all';
+        document.querySelectorAll('[data-mini-filter]').forEach(b => {
+            const active = b.getAttribute('data-mini-filter') === 'all';
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', String(active));
+        });
+        saveMiniTasks();
+        renderMiniBoard();
+        logMiniAction(currentLang === 'de' ? 'Board zurückgesetzt' : 'Reset board to default workspace state');
+    });
+
+    renderMiniBoard();
+
+    // Formatting & GitHub Sync
     function formatShortDate(iso) {
         if (!iso) return '';
         const date = new Date(iso);
@@ -362,93 +746,10 @@ document.addEventListener('DOMContentLoaded', () => {
         return summary;
     }
 
-    function renderCommitSparkline(repos, activity) {
-        const container = document.getElementById('commitSparkline');
-        const latestRepoEl = document.getElementById('wbLatestRepo');
-        if (!container) return;
-
-        // Build cadence bars across the last 8 months from actual repo push + activity dates
-        const now = new Date();
-        const buckets = [];
-        for (let i = 7; i >= 0; i--) {
-            const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-            buckets.push({
-                key: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`,
-                label: d.toLocaleDateString(currentLang === 'de' ? 'de-DE' : 'en-US', { month: 'short' }),
-                count: 0
-            });
-        }
-
-        const bucketMap = new Map(buckets.map(b => [b.key, b]));
-        const seenEventKeys = new Set();
-
-        for (const item of activity) {
-            if (!item.date) continue;
-            const d = new Date(item.date);
-            if (Number.isNaN(d.getTime())) continue;
-            const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-            const sig = `${item.repo}:${item.date.slice(0, 10)}`;
-            if (!seenEventKeys.has(sig) && bucketMap.has(key)) {
-                seenEventKeys.add(sig);
-                bucketMap.get(key).count += 1;
-            }
-        }
-
-        for (const r of repos) {
-            if (!r.pushedAt) continue;
-            const d = new Date(r.pushedAt);
-            if (Number.isNaN(d.getTime())) continue;
-            const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-            const sig = `aryan740/${r.name}:${r.pushedAt.slice(0, 10)}`;
-            if (!seenEventKeys.has(sig) && bucketMap.has(key)) {
-                seenEventKeys.add(sig);
-                bucketMap.get(key).count += 1;
-            }
-        }
-
-        const maxCount = Math.max(1, ...buckets.map(b => b.count));
-        const width = 280;
-        const height = 56;
-        const barW = 24;
-        const gap = (width - buckets.length * barW) / (buckets.length - 1);
-
-        const barsSvg = buckets.map((b, idx) => {
-            const x = Math.round(idx * (barW + gap));
-            const barH = b.count > 0 ? Math.max(10, Math.round((b.count / maxCount) * 40)) : 4;
-            const y = 44 - barH;
-            const fill = b.count > 0 ? 'var(--accent)' : 'var(--border)';
-            const opacity = b.count > 0 ? (0.45 + 0.55 * (b.count / maxCount)).toFixed(2) : '0.85';
-            return `<g><rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="2" fill="${fill}" fill-opacity="${opacity}"><title>${escapeHtml(b.label)}: ${b.count}</title></rect></g>`;
-        }).join('');
-
-        container.innerHTML = `
-          <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Monthly GitHub activity bar chart">
-            <line x1="0" y1="45" x2="${width}" y2="45" stroke="var(--border)" stroke-width="1" />
-            ${barsSvg}
-          </svg>
-          <div class="wb-spark-meta">
-            <span>${escapeHtml(buckets[0].label)}</span>
-            <span>${repos.length} ${currentLang === 'de' ? 'Repos synchronisiert' : 'public repos synced'}</span>
-            <span>${escapeHtml(buckets[buckets.length - 1].label)}</span>
-          </div>`;
-
-        if (latestRepoEl && activity.length > 0) {
-            const latest = activity[0];
-            latestRepoEl.textContent = `${currentLang === 'de' ? 'Letzter Push' : 'Latest'}: ${latest.shortRepo || latest.repo}`;
-        }
-    }
-
     function renderFeaturedProjects(profile) {
         if (!profile || !Array.isArray(profile.featuredProjects) || profile.featuredProjects.length === 0) return;
         const workList = document.getElementById('workList');
         if (!workList) return;
-
-        const openStates = new Map();
-        workList.querySelectorAll('.work-item').forEach(el => {
-            const repo = el.getAttribute('data-repo');
-            const details = el.querySelector('.work-arch');
-            if (repo && details) openStates.set(repo, details.hasAttribute('open'));
-        });
 
         const summaryKeyMap = {
             'Kanban-Project': 'proj_synapse',
@@ -468,25 +769,15 @@ document.addEventListener('DOMContentLoaded', () => {
             const i18nKey = summaryKeyMap[proj.repo] || '';
             const summaryAttr = i18nKey ? ` data-i18n="${i18nKey}"` : '';
             const summaryHtml = (proj.summary && (proj.summary[currentLang] || proj.summary.en)) || '';
-            const caption = proj.caption
-                ? (proj.caption[currentLang] || proj.caption.en || '')
+            const caption = proj.caption ? (proj.caption[currentLang] || proj.caption.en || '') : '';
+            const highlights = proj.highlights ? (proj.highlights[currentLang] || proj.highlights.en || []) : [];
+            const fallbackAttr = proj.fallbackGif ? ` data-fallback="${escapeHtml(proj.fallbackGif)}"` : '';
+            const extraDemoBtn = proj.repo === 'Kanban-Project'
+                ? `<a class="inline-action-link" href="#synapse-demo" data-i18n="btn_try_mini">${escapeHtml(translations[currentLang].btn_try_mini)}</a>`
                 : '';
-            const highlights = proj.highlights
-                ? (proj.highlights[currentLang] || proj.highlights.en || [])
-                : [];
-            const archItems = proj.architecture
-                ? (proj.architecture[currentLang] || proj.architecture.en || [])
-                : [];
-            const fallbackAttr = proj.fallbackGif
-                ? ` data-fallback="${escapeHtml(proj.fallbackGif)}"`
-                : '';
-            const chromeHost = proj.liveUrl
-                ? proj.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
-                : `github.com/aryan740/${proj.repo}`;
-            const isOpen = openStates.get(proj.repo) ? ' open' : '';
 
             return `
-        <article class="work-item${idx === 0 ? ' work-featured' : ''}" data-tags="${escapeHtml(tags)}" data-repo="${escapeHtml(proj.repo)}" id="proj-${escapeHtml(proj.repo)}">
+        <article class="work-item" data-tags="${escapeHtml(tags)}" data-repo="${escapeHtml(proj.repo)}" id="proj-${escapeHtml(proj.repo)}">
           <div class="work-meta">
             <span class="work-num">${num}</span>
             <span class="work-stack">${escapeHtml(proj.stack)}</span>
@@ -502,24 +793,19 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <p class="work-summary"${summaryAttr}>${summaryHtml}</p>
             ${highlights.length > 0 ? `<ul class="work-highlights">${highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}</ul>` : ''}
-            ${archItems.length > 0 ? `
-            <details class="work-arch"${isOpen}>
-              <summary data-i18n="arch_toggle">${escapeHtml(translations[currentLang].arch_toggle)}</summary>
-              <ul>${archItems.map(line => `<li>${escapeHtml(line)}</li>`).join('')}</ul>
-            </details>` : ''}
+            <div class="work-card-actions">
+              <button class="case-study-btn" type="button" data-open-case="${escapeHtml(proj.repo)}" data-i18n="btn_case_study">${escapeHtml(translations[currentLang].btn_case_study)}</button>
+              ${extraDemoBtn}
+            </div>
             ${proj.demoGif ? `
-            <figure class="work-media">
-              <div class="media-chrome">
-                <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="chrome-url">${escapeHtml(chromeHost)}</span>
-                <span class="work-zoom-hint">${escapeHtml(translations[currentLang].zoom_hint)}</span>
-              </div>
-              <button class="work-media-btn" type="button" data-lightbox-src="${escapeHtml(proj.demoGif)}" data-lightbox-caption="${escapeHtml(caption)}" aria-label="Expand preview: ${escapeHtml(title)}">
+            <figure class="work-media gallery-frame">
+              <button class="work-media-btn" type="button" data-open-case="${escapeHtml(proj.repo)}" aria-label="Open case study: ${escapeHtml(title)}">
                 <img src="${escapeHtml(proj.demoGif)}"${fallbackAttr} alt="${escapeHtml(proj.demoAlt || title)}" loading="lazy" />
               </button>
               ${caption ? `
               <figcaption class="work-media-caption">
                 <span>${escapeHtml(caption)}</span>
+                <span class="work-zoom-hint">${escapeHtml(translations[currentLang].zoom_hint)}</span>
               </figcaption>` : ''}
             </figure>` : ''}
           </div>
@@ -535,14 +821,16 @@ document.addEventListener('DOMContentLoaded', () => {
             }, { once: true });
         });
 
-        bindMediaLightboxes(workList);
+        bindCaseTriggers(workList);
         applyFilter(activeFilter);
     }
 
     function updateLanguage(lang) {
         html.setAttribute('lang', lang);
         if (langToggle) langToggle.textContent = lang === 'en' ? 'DE' : 'EN';
-        if (copyEmailBtn) copyEmailBtn.textContent = translations[lang].copy_btn || 'Copy';
+        document.querySelectorAll('#copyEmailBtn, #heroCopyEmailBtn').forEach(btn => {
+            btn.textContent = translations[lang].copy_btn || 'Copy';
+        });
 
         if (loadedProfile) {
             renderFeaturedProjects(loadedProfile);
@@ -550,7 +838,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
-            if (key === 'proj_synapse' && translations[lang].proj_synapse_html) {
+            if (key === 'hero_title_html') {
+                el.innerHTML = buildHeroHeadlineHtml(lang, translations[lang].hero_title_raw);
+            } else if (key === 'proj_synapse' && translations[lang].proj_synapse_html) {
                 el.innerHTML = translations[lang].proj_synapse_html;
             } else if (key === 'proj_shipoptima' && translations[lang].proj_shipoptima_html) {
                 el.innerHTML = translations[lang].proj_shipoptima_html;
@@ -564,6 +854,12 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.work-zoom-hint').forEach(el => {
             el.textContent = translations[lang].zoom_hint;
         });
+
+        renderMiniBoard();
+
+        if (activeDrawerRepo && caseDrawer && !caseDrawer.hasAttribute('hidden')) {
+            renderDrawerContent(activeDrawerRepo);
+        }
 
         if (latestSyncPayload) {
             renderGitHubData(latestSyncPayload, latestFeaturedSet, latestSyncMode);
@@ -579,199 +875,6 @@ document.addEventListener('DOMContentLoaded', () => {
             updateLanguage(currentLang);
         });
     }
-
-    // Command Palette (⌘K / Ctrl+K / /)
-    const cmdPalette = document.getElementById('cmdPalette');
-    const cmdInput = document.getElementById('cmdInput');
-    const cmdList = document.getElementById('cmdList');
-    const cmdTrigger = document.getElementById('cmdTrigger');
-    const wbPaletteOpen = document.getElementById('wbPaletteOpen');
-    let cmdActiveIdx = 0;
-    let lastCmdTrigger = null;
-
-    function getCommands() {
-        return [
-            {
-                label: currentLang === 'de' ? 'Projekt 01: Synapse — Echtzeit-Kanban' : 'Jump to 01 · Synapse (Real-Time Kanban)',
-                hint: 'React · Supabase',
-                run: () => jumpToProject('Kanban-Project')
-            },
-            {
-                label: currentLang === 'de' ? 'Projekt 02: ShipOptima — Logistik & d3-geo' : 'Jump to 02 · ShipOptima (d3-geo Optimizer)',
-                hint: 'React · Vitest',
-                run: () => jumpToProject('ship-optima')
-            },
-            {
-                label: currentLang === 'de' ? 'Projekt 03: Traffic Risk Intelligence PWA' : 'Jump to 03 · Traffic Risk Intelligence (ML PWA)',
-                hint: 'FastAPI · Leaflet',
-                run: () => jumpToProject('Traffic-Risk-AI')
-            },
-            {
-                label: currentLang === 'de' ? 'Lebenslauf / Druckansicht öffnen' : 'Open Resume / Print PDF',
-                hint: 'resume.html',
-                run: () => { window.location.href = 'resume.html'; }
-            },
-            {
-                label: currentLang === 'de' ? 'Aktuelle GitHub-Aktivität' : 'Jump to Recent GitHub Activity',
-                hint: '#activity',
-                run: () => document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' })
-            },
-            {
-                label: currentLang === 'de' ? 'Tech-Stack & Ausbildung' : 'Jump to Stack & Education',
-                hint: '#stack',
-                run: () => document.getElementById('stack')?.scrollIntoView({ behavior: 'smooth' })
-            },
-            {
-                label: currentLang === 'de' ? 'E-Mail-Adresse kopieren' : 'Copy email (aryangoyat2004@gmail.com)',
-                hint: 'Clipboard',
-                run: () => copyEmailToClipboard()
-            },
-            {
-                label: currentLang === 'de' ? 'Design wechseln (Hell / Dunkel)' : 'Toggle color theme (Light / Dark)',
-                hint: 'T',
-                run: () => toggleTheme()
-            },
-            {
-                label: currentLang === 'de' ? 'Sprache wechseln (EN / DE)' : 'Switch language (EN / DE)',
-                hint: 'L',
-                run: () => {
-                    currentLang = currentLang === 'en' ? 'de' : 'en';
-                    localStorage.setItem('lang', currentLang);
-                    updateLanguage(currentLang);
-                }
-            },
-            {
-                label: currentLang === 'de' ? 'GitHub-Profil öffnen' : 'Open GitHub Profile',
-                hint: 'github.com/aryan740',
-                run: () => window.open('https://github.com/aryan740', '_blank', 'noopener')
-            }
-        ];
-    }
-
-    function renderCommandList(query) {
-        if (!cmdList) return;
-        const q = (query || '').trim().toLowerCase();
-        const items = getCommands().filter(c =>
-            !q || c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q)
-        );
-        if (items.length === 0) {
-            cmdList.innerHTML = `<li class="cmd-empty">${currentLang === 'de' ? 'Keine Treffer' : 'No matching commands'}</li>`;
-            return [];
-        }
-        if (cmdActiveIdx >= items.length) cmdActiveIdx = 0;
-        cmdList.innerHTML = items.map((item, idx) => `
-          <li role="option" aria-selected="${idx === cmdActiveIdx}">
-            <button type="button" class="cmd-item-btn${idx === cmdActiveIdx ? ' is-active' : ''}" data-cmd-idx="${idx}">
-              <span>${escapeHtml(item.label)}</span>
-              <span class="cmd-item-hint">${escapeHtml(item.hint)}</span>
-            </button>
-          </li>`).join('');
-
-        cmdList.querySelectorAll('.cmd-item-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const idx = Number(btn.getAttribute('data-cmd-idx'));
-                closeCmdPalette();
-                items[idx]?.run();
-            });
-        });
-        return items;
-    }
-
-    function openCmdPalette(triggerEl) {
-        if (!cmdPalette || !cmdInput) return;
-        lastCmdTrigger = triggerEl || document.activeElement;
-        cmdActiveIdx = 0;
-        cmdInput.value = '';
-        cmdInput.placeholder = currentLang === 'de'
-            ? 'Projekt, Design, Lebenslauf oder E-Mail suchen…'
-            : 'Jump to project, theme, resume, or copy email…';
-        renderCommandList('');
-        cmdPalette.removeAttribute('hidden');
-        document.body.style.overflow = 'hidden';
-        cmdInput.focus();
-    }
-
-    function closeCmdPalette() {
-        if (!cmdPalette || cmdPalette.hasAttribute('hidden')) return;
-        cmdPalette.setAttribute('hidden', '');
-        document.body.style.overflow = '';
-        if (lastCmdTrigger && typeof lastCmdTrigger.focus === 'function') {
-            lastCmdTrigger.focus();
-        }
-    }
-
-    if (cmdTrigger) cmdTrigger.addEventListener('click', () => openCmdPalette(cmdTrigger));
-    if (wbPaletteOpen) wbPaletteOpen.addEventListener('click', () => openCmdPalette(wbPaletteOpen));
-    if (cmdPalette) {
-        cmdPalette.querySelectorAll('[data-cmd-close]').forEach(el => {
-            el.addEventListener('click', closeCmdPalette);
-        });
-    }
-    if (cmdInput) {
-        cmdInput.addEventListener('input', () => {
-            cmdActiveIdx = 0;
-            renderCommandList(cmdInput.value);
-        });
-        cmdInput.addEventListener('keydown', (e) => {
-            const items = getCommands().filter(c => {
-                const q = cmdInput.value.trim().toLowerCase();
-                return !q || c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q);
-            });
-            if (e.key === 'ArrowDown') {
-                e.preventDefault();
-                if (items.length > 0) {
-                    cmdActiveIdx = (cmdActiveIdx + 1) % items.length;
-                    renderCommandList(cmdInput.value);
-                }
-            } else if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                if (items.length > 0) {
-                    cmdActiveIdx = (cmdActiveIdx - 1 + items.length) % items.length;
-                    renderCommandList(cmdInput.value);
-                }
-            } else if (e.key === 'Enter' && items.length > 0) {
-                e.preventDefault();
-                const chosen = items[cmdActiveIdx];
-                closeCmdPalette();
-                chosen?.run();
-            }
-        });
-    }
-
-    document.addEventListener('keydown', (e) => {
-        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-        const isTyping = tag === 'input' || tag === 'textarea' || e.target?.isContentEditable;
-
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-            e.preventDefault();
-            if (cmdPalette && cmdPalette.hasAttribute('hidden')) {
-                openCmdPalette(cmdTrigger);
-            } else {
-                closeCmdPalette();
-            }
-            return;
-        }
-
-        if (e.key === 'Escape') {
-            if (lightbox && !lightbox.hasAttribute('hidden')) closeLightbox();
-            if (cmdPalette && !cmdPalette.hasAttribute('hidden')) closeCmdPalette();
-            return;
-        }
-
-        if (isTyping || e.metaKey || e.ctrlKey || e.altKey) return;
-        if (cmdPalette && !cmdPalette.hasAttribute('hidden')) return;
-
-        if (e.key === '/') {
-            e.preventDefault();
-            openCmdPalette(cmdTrigger);
-        } else if (e.key.toLowerCase() === 't') {
-            toggleTheme();
-        } else if (e.key.toLowerCase() === 'l') {
-            currentLang = currentLang === 'en' ? 'de' : 'en';
-            localStorage.setItem('lang', currentLang);
-            updateLanguage(currentLang);
-        }
-    });
 
     const EXCLUDED_ACTIVITY_OWNERS = new Set(['anikaag100']);
 
@@ -819,7 +922,6 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
-    // Hydrate Profile Data (from data/profile.json)
     async function loadProfileManifest() {
         try {
             const res = await fetch('data/profile.json', { cache: 'no-cache' });
@@ -832,8 +934,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 translations.de.hero_location = profile.location.de || translations.de.hero_location;
             }
             if (profile.headline) {
-                translations.en.hero_title = profile.headline.en || translations.en.hero_title;
-                translations.de.hero_title = profile.headline.de || translations.de.hero_title;
+                translations.en.hero_title_raw = profile.headline.en || translations.en.hero_title_raw;
+                translations.de.hero_title_raw = profile.headline.de || translations.de.hero_title_raw;
             }
             if (profile.bio) {
                 translations.en.hero_desc = profile.bio.en || translations.en.hero_desc;
@@ -859,16 +961,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 const school = document.getElementById('eduSchool');
                 const meta = document.getElementById('eduMeta');
                 const langs = document.getElementById('spokenLanguages');
-                const wbEdu = document.getElementById('wbEduSummary');
                 if (deg && profile.education.degree) deg.textContent = profile.education.degree;
                 if (school && profile.education.school) school.textContent = profile.education.school;
                 if (meta && profile.education.period) {
                     meta.textContent = profile.education.cgpa
                         ? `${profile.education.period} · CGPA ${profile.education.cgpa}`
                         : profile.education.period;
-                }
-                if (wbEdu && profile.education.cgpa) {
-                    wbEdu.textContent = `CGPA ${profile.education.cgpa} · Class of 2027`;
                 }
                 if (langs && profile.education.languages) langs.textContent = profile.education.languages;
             }
@@ -895,7 +993,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Render GitHub Sync Snapshot + Optional Live GitHub Background Refresh
     function renderGitHubData(syncData, featuredReposSet, mode) {
         if (!syncData) return;
         latestSyncPayload = syncData;
@@ -914,8 +1011,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 stampEl.textContent = `${updatedWord} ${formatCompactDate(repo.pushedAt)}`;
             }
         });
-
-        renderCommitSparkline(repos, activity);
 
         const statusEl = document.getElementById('githubSyncStatus');
         if (statusEl) {

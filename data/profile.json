@@ -3,16 +3,16 @@
   "name": "Aryan Goyat",
   "resumeUrl": "resume.html",
   "location": {
-    "en": "Delhi NCR, India · B.Tech CSE @ SRMIST",
-    "de": "Delhi NCR, Indien · B.Tech CSE @ SRMIST"
+    "en": "Delhi NCR, India · B.Tech CSE @ SRMIST · Open to SWE & Frontend Roles",
+    "de": "Delhi NCR, Indien · B.Tech CSE @ SRMIST · Offen für SWE- & Frontend-Rollen"
   },
   "headline": {
     "en": "I’m Aryan — a frontend & full-stack developer building thoughtful web tools.",
     "de": "Ich bin Aryan — Frontend- & Full-Stack-Entwickler für klare, schnelle Web-Tools."
   },
   "bio": {
-    "en": "I focus on fast, maintainable interfaces in React and Tailwind CSS, backed by PostgreSQL, Supabase, and FastAPI. Currently building interactive data apps and open to software engineering and frontend roles.",
-    "de": "Mein Fokus liegt auf wartbaren Interfaces mit React und Tailwind CSS, kombiniert mit PostgreSQL, Supabase und FastAPI. Derzeit offen für Software-Engineering- und Frontend-Rollen."
+    "en": "I build fast, maintainable interfaces with React and Tailwind CSS, backed by PostgreSQL, Supabase, and FastAPI. Currently a B.Tech CSE student (Class of 2027, CGPA 9.42) seeking software engineering and frontend opportunities.",
+    "de": "Ich entwickle schnelle, wartbare Interfaces mit React und Tailwind CSS, kombiniert mit PostgreSQL, Supabase und FastAPI. Derzeit B.Tech-CSE-Student (Abschluss 2027, CGPA 9,42) auf der Suche nach Software-Engineering- und Frontend-Rollen."
   },
   "contact": {
     "email": "aryangoyat2004@gmail.com",
@@ -74,20 +74,44 @@
         "de": ["5-Spalten-Echtzeit-Sync", "Rollenbasiertes RLS", "Papierkorb & Export"]
       },
       "summary": {
-        "en": "Multi-tenant Kanban board for teams to organize tasks across five columns with live database sync via Supabase Realtime. Supports drag-and-drop, touch drag, keyboard navigation, invite links (<code>?join=</code>), role permissions (admin, manager, employee), checklists, comments, trash recovery, and CSV/JSON timeline exports.",
-        "de": "Mandantenfähiges Kanban-Board für Teams mit fünf Spalten und Live-Synchronisierung über Supabase Realtime. Unterstützt Drag-and-Drop, Touch, Tastaturnavigation, Einladungslinks (<code>?join=</code>), Rollenrechte, Checklisten, Kommentare, Papierkorb-Wiederherstellung und CSV/JSON-Export."
+        "en": "Multi-tenant Kanban board for teams to track work across five columns with live Supabase Realtime sync, role-based access control, checklists, soft-delete recovery, and CSV/JSON exports.",
+        "de": "Mandantenfähiges Kanban-Board für Teams mit fünf Spalten, Supabase-Realtime-Synchronisierung, rollenbasierter Zugriffskontrolle, Checklisten, Papierkorb-Wiederherstellung und CSV/JSON-Export."
       },
-      "architecture": {
-        "en": [
-          "Optimistic state updates paired with Supabase Postgres Changes subscriptions handle multi-tab sync and soft deletes without page reloads.",
-          "Row-Level Security policies scope workspaces by org ID, while modal inputs enforce employee-only checklist progress vs. manager/admin edits.",
-          "Live deployment requires workspace sign-in to protect multi-tenant data; the full board walkthrough is captured directly in the preview below."
-        ],
-        "de": [
-          "Optimistische State-Updates und Supabase Postgres Changes synchronisieren Änderungen und Soft-Deletes ohne Neuladen.",
-          "Row-Level Security trennt Workspaces nach Org-ID; das Modal unterscheidet Mitarbeiter-Checklisten von Manager-/Admin-Rechten.",
-          "Die Live-Demo erfordert aus Datenschutzgründen eine Anmeldung; der komplette Workflow ist unten in der Vorschau zu sehen."
-        ]
+      "caseStudy": {
+        "en": {
+          "problem": "Small engineering teams often outgrow sticky-note boards before wanting heavy enterprise issue trackers. They need multi-tenant workspace separation, fine-grained contributor permissions (where assignees can check off subtasks without altering deadlines or deleting tasks), and clear visibility into task changes without manual page refreshes.",
+          "contribution": "Designed and built the complete frontend application, Supabase PostgreSQL schema integration, Realtime event handling, role-aware modal permissions, soft-delete trash recovery flow, and keyboard/touch board interactions.",
+          "stackDetails": "React 19, Vite, Tailwind CSS, Supabase Auth, PostgreSQL with Row-Level Security (RLS), Supabase Realtime Postgres Changes, and GitHub Pages CI deployment.",
+          "architecture": [
+            "Workspace State Layer: TaskContext manages normalized task arrays and org membership state loaded from Supabase.",
+            "Realtime Sync: Postgres Changes listeners merge remote inserts, edits, and soft deletions (`is_deleted: true`) directly into active board state.",
+            "Permission Boundary: Database RLS enforces tenant isolation by `org_id`, while the UI enforces role capabilities across Admin, Manager, and Employee profiles.",
+            "Audit & Recovery: Actions record entries to `task_logs` alongside soft-delete retention views (`GlobalLogCenter`) and CSV/JSON timeline exports."
+          ],
+          "decisions": [
+            "Made task deletion optimistic and non-blocking so clicking Delete removes the card locally at once and updates `is_deleted` + `task_logs` concurrently, rolling back only on server error.",
+            "Scoped Employee permissions inside the edit modal so assigned workers keep interactive subtask checkboxes while title, priority, and due-date fields stay read-only.",
+            "Kept workspace authentication mandatory on the live URL instead of shipping an insecure unauthenticated guest write mode; embedded a real recorded session in the repo and portfolio so recruiters can inspect the board immediately."
+          ],
+          "functionalityLearnings": "Learned how optimistic UI updates interact with Postgres Realtime echoes—specifically filtering incoming `UPDATE` payloads where `is_deleted === true` so deleted cards aren’t re-inserted by active listeners, and keeping profile bootstrap logic resilient with fallback handling."
+        },
+        "de": {
+          "problem": "Kleine Teams brauchen mehr Struktur als einfache Notiz-Boards, wollen aber keine überladenen Enterprise-Tracker. Gefragt sind getrennte Team-Workspaces, klare Rollenrechte (Mitarbeitende haken Teilaufgaben ab, ohne Fristen zu ändern) und Live-Updates ohne manuelles Neuladen.",
+          "contribution": "Entwicklung des kompletten React-Frontends, der Supabase-PostgreSQL-Anbindung, der Realtime-Synchronisierung, der rollenbasierten Modal-Rechte, der Papierkorb-Wiederherstellung sowie der Tastatur- und Touch-Steuerung.",
+          "stackDetails": "React 19, Vite, Tailwind CSS, Supabase Auth, PostgreSQL mit Row-Level Security (RLS), Supabase Realtime und GitHub Pages.",
+          "architecture": [
+            "Workspace-State: TaskContext verwaltet normalisierte Aufgabenlisten und Organisationsmitglieder direkt aus Supabase.",
+            "Realtime-Sync: Postgres-Changes-Listener verarbeiten Inserts, Updates und Soft-Deletes (`is_deleted: true`) ohne Seiten-Reload.",
+            "Rechtegrenzen: RLS trennt Workspaces über `org_id`; die UI unterscheidet zwischen Admin-, Manager- und Employee-Rechten.",
+            "Historie & Export: Änderungen schreiben in `task_logs` mit Papierkorb-Wiederherstellung und CSV/JSON-Export."
+          ],
+          "decisions": [
+            "Soft-Delete optimistisch umgesetzt: Karten verschwinden sofort aus dem Board, während Update und Audit-Log parallel laufen.",
+            "Für zugewiesene Mitarbeitende bleiben Checklisten im Modal interaktiv, während Kerndaten schreibgeschützt sind.",
+            "Authentifizierung auf der Live-Seite beibehalten und den vollständigen Workflow als echte Board-Aufnahme und interaktive Mini-Demo bereitgestellt."
+          ],
+          "functionalityLearnings": "Vertieftes Verständnis für das Zusammenspiel aus optimistischen UI-Updates und Realtime-Events – insbesondere beim Herausfiltern von Soft-Deletes aus eingehenden `UPDATE`-Nachrichten."
+        }
       }
     },
     {
@@ -115,20 +139,41 @@
         "de": ["36 Staaten/UTs (d3-geo)", "OSRM + Haversine-Fallback", "10 Vitest-Unit-Tests"]
       },
       "summary": {
-        "en": "Decision-support freight workbench calibrated for Indian corridors departing the Delhi NCR hub. Models upfront freight fees vs. hourly SLA breach penalties on an interactive 36-state/UT India map (<code>d3-geo</code> + TopoJSON), with a penalty breakeven curve, OSRM road routing, IATA volumetric billing, and 10 Vitest unit tests in CI.",
-        "de": "Logistik-Entscheidungstool für indische Korridore ab Delhi NCR. Vergleicht Frachtkosten und erwartete SLA-Verzugsstrafen auf einer interaktiven 36-Staaten-Karte (<code>d3-geo</code> + TopoJSON) inklusive Break-Even-Kurve, OSRM-Routing, IATA-Volumengewicht und 10 Vitest-Tests."
+        "en": "Freight decision-support workbench calibrated for Indian corridors departing Delhi NCR. Compares upfront carrier freight fees against expected SLA breach penalties on a 36-state/UT d3-geo map.",
+        "de": "Logistik-Entscheidungstool für indische Korridore ab Delhi NCR. Vergleicht Frachtkosten und erwartete SLA-Verzugsstrafen auf einer interaktiven 36-Staaten-Karte mit d3-geo."
       },
-      "architecture": {
-        "en": [
-          "Renders clean SVG geometry from TopoJSON via d3-geo without heavy map-tile dependencies, keeping corridor zoom and risk coloring responsive.",
-          "Fetches live road distance via OSRM and drops cleanly to Haversine estimation if routing endpoints throttle or time out.",
-          "Cost, volumetric weight (IATA divisor), and breakeven calculation helpers are isolated and guarded by 10 automated Vitest specs on push."
-        ],
-        "de": [
-          "Zeichnet SVG-Karten aus TopoJSON direkt per d3-geo ohne schwere Tile-Server für schnelle Korridor-Filterung.",
-          "Nutzt OSRM für reale Straßenkilometer und fällt bei Timeouts sauber auf eine Haversine-Distanzschätzung zurück.",
-          "Kosten-, Volumengewichts- (IATA) und Break-Even-Logik sind durch 10 Vitest-Tests in GitHub Actions abgesichert."
-        ]
+      "caseStudy": {
+        "en": {
+          "problem": "Logistics dispatchers often pick the cheapest carrier rate upfront without modeling how expected delivery delays trigger hourly SLA breach penalties—making a low base quote more expensive after penalty exposure.",
+          "contribution": "Built the interactive React logistics workbench, 36-state/UT Indian corridor map visualization in `d3-geo` + TopoJSON, road routing fallback logic, volumetric weight calculation, breakeven chart, and 10 Vitest unit tests.",
+          "stackDetails": "React, Vite, Tailwind CSS, `d3-geo` + TopoJSON, OSRM public routing API with Haversine geodesic fallback, and Vitest in GitHub Actions CI.",
+          "architecture": [
+            "Map Projection Layer: Converts Indian state/UT TopoJSON boundaries into clean responsive SVG geometry via `d3-geo` without heavy raster map tiles.",
+            "Routing & Distance Service: Queries OSRM road distances from the Delhi NCR origin hub and falls back automatically to Haversine calculations when public routing endpoints rate-limit.",
+            "Risk & Cost Engine: Pure TypeScript/JavaScript helpers compute chargeable weight (max of dead weight and IATA volumetric divisor), carrier tariff, expected breach cost, and penalty breakeven threshold."
+          ],
+          "decisions": [
+            "Chose inline SVG rendering via `d3-geo` + TopoJSON over external tile providers so all 36 states and union territories render fast, offline-resilient, and directly stylable in Light/Dark themes.",
+            "Separated billing and breakeven math from React components so edge cases (zero penalty, volumetric overrides, corridor multipliers) stay tested by 10 automated Vitest specs in CI.",
+            "Added graceful Haversine fallback after observing public OSRM endpoints occasionally throttle under rapid slider adjustments."
+          ],
+          "functionalityLearnings": "Practiced separating domain calculations cleanly from UI rendering, handling unreliable third-party routing APIs deterministically, and keeping geospatial vector data lightweight for fast first paint."
+        },
+        "de": {
+          "problem": "In der Disposition zählt oft nur der niedrigste Basis-Frachtpreis – unerwartete Verzögerungen führen jedoch zu stündlichen SLA-Verzugsstrafen, die den günstigeren Tarif am Ende teurer machen.",
+          "contribution": "Entwicklung der interaktiven React-Oberfläche, der 36-Staaten/UT-Kartenvisualisierung mit `d3-geo` + TopoJSON, des Routing-Fallbacks, der Break-Even-Kurve sowie von 10 Vitest-Unit-Tests.",
+          "stackDetails": "React, Vite, Tailwind CSS, `d3-geo` + TopoJSON, OSRM-Routing mit Haversine-Fallback und Vitest in GitHub Actions.",
+          "architecture": [
+            "Kartenebene: `d3-geo` projiziert TopoJSON-Grenzen direkt als responsives SVG ohne externe Tile-Server.",
+            "Routing: Fragt OSRM-Straßendistanzen ab Delhi NCR ab und fällt bei Limits automatisch auf Haversine-Schätzungen zurück.",
+            "Kosten-Engine: Isolierte Hilfsfunktionen berechnen Volumengewicht (IATA), Frachttarife und den Break-Even-Punkt."
+          ],
+          "decisions": [
+            "SVG-Rendering mit `d3-geo` statt schwerer Karten-Tiles gewählt, um direkte Farb-Codierung und schnelles Laden zu sichern.",
+            "Rechenlogik aus Komponenten ausgelagert und mit 10 Vitest-Specs in CI abgesichert."
+          ],
+          "functionalityLearnings": "Saubere Trennung von Berechnungslogik und UI sowie verlässlicher Umgang mit limitierten Drittanbieter-APIs."
+        }
       }
     },
     {
@@ -156,20 +201,41 @@
         "de": ["Installierbare PWA", "Kalibriertes SMOTE + /explain", "Live Open-Meteo + Leaflet"]
       },
       "summary": {
-        "en": "Installable predictive traffic telemetry PWA hosted on GitHub Pages calling a containerized FastAPI + Scikit-Learn API on Hugging Face Spaces. Features live Open-Meteo weather auto-fill, a 5-waypoint Leaflet Route Risk Analyzer, 24-hour risk curve, 7×24 weekly heatmap, and a tabbed Model Card with calibration and <code>/explain</code> support.",
-        "de": "Installierbare Traffic-Risk-PWA auf GitHub Pages mit containerisierter FastAPI- & Scikit-Learn-API auf Hugging Face Spaces. Bietet Live-Wetter über Open-Meteo, einen 5-Wegpunkte-Leaflet-Routen-Analyzer, 24h-Risikokurve, 7×24-Wochen-Heatmap und eine Model Card mit Kalibrierung."
+        "en": "Installable predictive traffic telemetry PWA on GitHub Pages backed by a Dockerized FastAPI + Scikit-Learn service on Hugging Face Spaces, featuring Open-Meteo weather auto-fill, 5-waypoint Leaflet routing, and /explain attribution.",
+        "de": "Installierbare Traffic-Risk-PWA auf GitHub Pages mit containerisierter FastAPI- & Scikit-Learn-API auf Hugging Face Spaces inklusive Open-Meteo-Livewetter, Leaflet-Routen-Scan und `/explain`-Erklärbarkeit."
       },
-      "architecture": {
-        "en": [
-          "Decoupled static PWA frontend on GitHub Pages calls a Dockerized FastAPI backend on Hugging Face Spaces with calibrated SMOTE Random Forest probabilities.",
-          "Combines Open-Meteo live weather feeds with a 5-waypoint Leaflet sampler to project route-level risk across a 24-hour curve and 7×24 matrix.",
-          "Exposes an /explain endpoint and tabbed Model Card so users inspect per-feature drivers instead of treating risk scores as a black box."
-        ],
-        "de": [
-          "Entkoppeltes PWA-Frontend auf GitHub Pages kommuniziert mit einem Docker-FastAPI-Backend auf Hugging Face Spaces (kalibrierter SMOTE Random Forest).",
-          "Verbindet Open-Meteo-Livewetter mit einem 5-Wegpunkte-Leaflet-Sampler für 24h-Risikokurven und 7×24-Heatmaps.",
-          "Ein /explain-Endpunkt und die Model Card machen Einflussfaktoren transparent nachvollziehbar."
-        ]
+      "caseStudy": {
+        "en": {
+          "problem": "Most student ML projects stop at a raw notebook or a bare single-form prediction box without context—leaving users unsure how weather, time-of-day, or route segments drive severity predictions.",
+          "contribution": "Built both the decoupled installable PWA frontend (Leaflet route analyzer, 24-hour curve, 7×24 weekly heatmap, Model Card UI) and the containerized FastAPI inference & `/explain` backend deployed on Hugging Face Spaces.",
+          "stackDetails": "Vanilla ES6+ JavaScript, Leaflet.js, Service Worker / Web App Manifest (PWA), Open-Meteo live weather API, Python, FastAPI, Scikit-Learn (SMOTE-balanced calibrated Random Forest), and Docker.",
+          "architecture": [
+            "Decoupled Client (GitHub Pages): Installable PWA manages form telemetry, live Open-Meteo atmospheric lookups, Leaflet 5-waypoint route sampling, and interactive risk charts.",
+            "Containerized Inference API (Hugging Face Spaces): Dockerized FastAPI exposes prediction, calibrated probability output, and `/explain` feature attribution endpoints.",
+            "Model Transparency Layer: Tabbed Model Card documents calibration, class-imbalance handling (SMOTE), and feature-level drivers alongside live forecasts."
+          ],
+          "decisions": [
+            "Split the static PWA frontend (GitHub Pages) from the ML backend (Docker on Hugging Face Spaces) so static UI loads immediately even while cold-starting container inference wakes up.",
+            "Added a `/explain` attribution response and tabbed Model Card instead of exposing an unexplained risk percentage.",
+            "Integrated Open-Meteo so users can auto-populate real temperature, visibility, wind, and precipitation for a selected route instead of typing synthetic inputs manually."
+          ],
+          "functionalityLearnings": "Learned how to handle CORS, cold-start latency states, and probability calibration between a static frontend and an independently hosted Python ML container, plus turning a multi-view telemetry dashboard into a clean installable PWA."
+        },
+        "de": {
+          "problem": "Viele ML-Projekte enden bei einem einfachen Vorhersage-Formular ohne Kontext – Nutzer erkennen nicht, wie Wetter, Tageszeit oder Streckenabschnitte das Risiko beeinflussen.",
+          "contribution": "Entwicklung sowohl der entkoppelten PWA-Oberfläche (Leaflet-Routenanalyse, 24h-Kurve, 7×24-Heatmap, Model Card) als auch der Docker-basierten FastAPI- & `/explain`-Inferenz auf Hugging Face Spaces.",
+          "stackDetails": "JavaScript (ES6+), Leaflet, PWA Service Worker, Open-Meteo API, Python, FastAPI, Scikit-Learn (SMOTE-kalibrierter Random Forest) und Docker.",
+          "architecture": [
+            "PWA-Frontend (GitHub Pages): Steuert Live-Wetterabfragen, 5-Wegpunkte-Leaflet-Sampling und Risiko-Charts.",
+            "Docker-API (Hugging Face Spaces): FastAPI stellt Vorhersagen, kalibrierte Wahrscheinlichkeiten und `/explain`-Attributionen bereit.",
+            "Transparenz-Ebene: Model Card dokumentiert Kalibrierung und Klassen-Balancing."
+          ],
+          "decisions": [
+            "Frontend und ML-Backend entkoppelt, sodass die Oberfläche sofort lädt, auch wenn der Container aufwacht.",
+            "Live-Wetter über Open-Meteo integriert, statt rein manuelle Testwerte zu verlangen."
+          ],
+          "functionalityLearnings": "Sauberer Umgang mit CORS, Cold-Start-Zuständen und Wahrscheinlichkeits-Kalibrierung zwischen statischer PWA und Python-Container."
+        }
       }
     }
   ]
