@@ -41,6 +41,10 @@
       </nav>
 
       <div class="header-actions">
+        <button id="cmdTrigger" class="cmd-trigger" type="button" aria-label="Open quick command menu" title="Quick jump (Ctrl+K)">
+          <span data-i18n="cmd_label">Jump</span>
+          <kbd>⌘K</kbd>
+        </button>
         <button id="langToggle" class="text-btn" type="button" aria-label="Switch language">DE</button>
         <span class="sep" aria-hidden="true">/</span>
         <button id="themeToggle" class="text-btn" type="button" aria-label="Toggle color theme">Dark</button>
@@ -61,20 +65,96 @@
   <main class="container">
     <!-- Hero -->
     <section id="home" class="hero">
-      <p class="eyebrow" data-i18n="hero_location">Delhi NCR, India · B.Tech CSE @ SRMIST</p>
-      <h1 data-i18n="hero_title">
-        I’m Aryan — a frontend &amp; full-stack developer building thoughtful web tools.
-      </h1>
-      <p class="lead" data-i18n="hero_desc">
-        I focus on fast, maintainable interfaces in React and Tailwind CSS, backed by PostgreSQL, Supabase, and FastAPI. Currently building interactive data apps and open to software engineering and frontend roles.
-      </p>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="hero_location">Delhi NCR, India · B.Tech CSE @ SRMIST</p>
+          <h1 data-i18n="hero_title">
+            I’m Aryan — a frontend &amp; full-stack developer building thoughtful web tools.
+          </h1>
+          <p class="lead" data-i18n="hero_desc">
+            I focus on fast, maintainable interfaces in React and Tailwind CSS, backed by PostgreSQL, Supabase, and FastAPI. Currently building interactive data apps and open to software engineering and frontend roles.
+          </p>
 
-      <div class="hero-links">
-        <a class="primary-link" href="#work" data-i18n="btn_work">View selected work</a>
-        <a class="inline-link" id="heroResumeLink" href="resume.html" data-i18n="link_resume">Resume ↗</a>
-        <a class="inline-link" id="heroEmailLink" href="mailto:aryangoyat2004@gmail.com">aryangoyat2004@gmail.com ↗</a>
-        <a class="inline-link" id="heroGithubLink" href="https://github.com/aryan740" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="inline-link" id="heroLinkedinLink" href="https://www.linkedin.com/in/aryan-goyat-35b985286/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <div class="hero-links">
+            <a class="primary-link" href="#work" data-i18n="btn_work">View selected work</a>
+            <a class="inline-link" id="heroResumeLink" href="resume.html" data-i18n="link_resume">Resume ↗</a>
+            <a class="inline-link" id="heroEmailLink" href="mailto:aryangoyat2004@gmail.com">aryangoyat2004@gmail.com ↗</a>
+            <a class="inline-link" id="heroGithubLink" href="https://github.com/aryan740" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="inline-link" id="heroLinkedinLink" href="https://www.linkedin.com/in/aryan-goyat-35b985286/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <!-- Editorial Workbench Card -->
+        <aside class="workbench-card" aria-label="Interactive developer snapshot">
+          <div class="wb-head">
+            <span class="wb-status">
+              <span class="wb-dot" aria-hidden="true"></span>
+              <span id="liveClock">Delhi NCR · IST</span>
+            </span>
+            <div class="wb-tabs" role="tablist" aria-label="Snapshot views">
+              <button class="wb-tab active" type="button" role="tab" aria-selected="true" data-wb-tab="index" data-i18n="wb_tab_index">Index</button>
+              <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb-tab="pulse" data-i18n="wb_tab_pulse">GitHub</button>
+              <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb-tab="notes" data-i18n="wb_tab_notes">Shortcuts</button>
+            </div>
+          </div>
+
+          <!-- Tab 1: Flagship Index -->
+          <div class="wb-panel" data-wb-panel="index">
+            <p class="wb-caption" data-i18n="wb_index_caption">Flagship builds — click to jump:</p>
+            <ul class="wb-list">
+              <li>
+                <a class="wb-row" href="#work" data-jump-repo="Kanban-Project">
+                  <span class="wb-num">01</span>
+                  <span class="wb-name">Synapse</span>
+                  <span class="wb-tag">Realtime Kanban</span>
+                </a>
+              </li>
+              <li>
+                <a class="wb-row" href="#work" data-jump-repo="ship-optima">
+                  <span class="wb-num">02</span>
+                  <span class="wb-name">ShipOptima</span>
+                  <span class="wb-tag">36-State d3-geo</span>
+                </a>
+              </li>
+              <li>
+                <a class="wb-row" href="#work" data-jump-repo="Traffic-Risk-AI">
+                  <span class="wb-num">03</span>
+                  <span class="wb-name">Traffic Risk AI</span>
+                  <span class="wb-tag">FastAPI + PWA</span>
+                </a>
+              </li>
+            </ul>
+            <div class="wb-foot">
+              <span id="wbEduSummary">CGPA 9.42 · Class of 2027</span>
+              <button class="wb-mini-btn" type="button" id="wbPaletteOpen" data-i18n="wb_cmd_open">Open ⌘K →</button>
+            </div>
+          </div>
+
+          <!-- Tab 2: Live GitHub Cadence SVG -->
+          <div class="wb-panel" data-wb-panel="pulse" hidden>
+            <p class="wb-caption" id="wbPulseCaption" data-i18n="wb_pulse_caption">Recent GitHub repository activity</p>
+            <div id="commitSparkline" class="wb-sparkline" aria-label="GitHub repository push cadence"></div>
+            <div class="wb-foot">
+              <span id="wbLatestRepo">Latest push: Traffic-Risk-AI</span>
+              <a class="wb-mini-link" href="#activity" data-i18n="wb_see_feed">Feed ↓</a>
+            </div>
+          </div>
+
+          <!-- Tab 3: Interactive Keyboard Shortcuts & Focus -->
+          <div class="wb-panel" data-wb-panel="notes" hidden>
+            <p class="wb-caption" data-i18n="wb_notes_caption">Quick navigation &amp; tools:</p>
+            <div class="wb-keys">
+              <div class="wb-key-row"><kbd>Ctrl/⌘ K</kbd> <span data-i18n="wb_key_palette">Command palette</span></div>
+              <div class="wb-key-row"><kbd>T</kbd> <span data-i18n="wb_key_theme">Toggle Warm Light / Dark</span></div>
+              <div class="wb-key-row"><kbd>L</kbd> <span data-i18n="wb_key_lang">Switch EN / DE</span></div>
+              <div class="wb-key-row"><kbd>Click GIF</kbd> <span data-i18n="wb_key_zoom">Expand live demo preview</span></div>
+            </div>
+            <div class="wb-foot">
+              <span data-i18n="wb_role_fit">Open to SWE &amp; Frontend</span>
+              <a class="wb-mini-link" href="resume.html" data-i18n="link_resume">Resume ↗</a>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -93,7 +173,7 @@
 
       <div id="workList" class="work-list">
         <!-- Project 1: Synapse -->
-        <article class="work-item work-featured" data-tags="react" data-repo="Kanban-Project">
+        <article class="work-item work-featured" data-tags="react" data-repo="Kanban-Project" id="proj-Kanban-Project">
           <div class="work-meta">
             <span class="work-num">01</span>
             <span class="work-stack">React 19 · Tailwind CSS · Supabase · Vite</span>
@@ -124,19 +204,23 @@
               </ul>
             </details>
             <figure class="work-media">
+              <div class="media-chrome">
+                <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="chrome-url">aryan740.github.io/Kanban-Project</span>
+                <span class="work-zoom-hint">Click to expand ⤢</span>
+              </div>
               <button class="work-media-btn" type="button" data-lightbox-src="assets/synapse-demo.gif" data-lightbox-caption="Recorded session: moving a card across columns and filtering by priority." aria-label="Expand preview: Synapse">
                 <img src="assets/synapse-demo.gif" alt="Synapse Kanban board demo moving a task between columns and filtering by priority" loading="lazy" />
               </button>
               <figcaption class="work-media-caption">
                 <span>Recorded session: moving a card across columns and filtering by priority.</span>
-                <span class="work-zoom-hint">Click to expand</span>
               </figcaption>
             </figure>
           </div>
         </article>
 
         <!-- Project 2: ShipOptima -->
-        <article class="work-item" data-tags="react" data-repo="ship-optima">
+        <article class="work-item" data-tags="react" data-repo="ship-optima" id="proj-ship-optima">
           <div class="work-meta">
             <span class="work-num">02</span>
             <span class="work-stack">React · d3-geo · Tailwind CSS · Vitest · Vite</span>
@@ -167,19 +251,23 @@
               </ul>
             </details>
             <figure class="work-media">
+              <div class="media-chrome">
+                <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="chrome-url">aryan740.github.io/ship-optima</span>
+                <span class="work-zoom-hint">Click to expand ⤢</span>
+              </div>
               <button class="work-media-btn" type="button" data-lightbox-src="https://raw.githubusercontent.com/aryan740/ship-optima/main/assets/shipoptima-demo.gif" data-lightbox-caption="Interactive 36-state/UT corridor map, penalty breakeven chart, and preset scenarios." aria-label="Expand preview: ShipOptima">
                 <img src="https://raw.githubusercontent.com/aryan740/ship-optima/main/assets/shipoptima-demo.gif" alt="ShipOptima 36-state India corridor map, penalty breakeven chart, and scenario presets" loading="lazy" />
               </button>
               <figcaption class="work-media-caption">
                 <span>Interactive 36-state/UT corridor map, penalty breakeven chart, and preset scenarios.</span>
-                <span class="work-zoom-hint">Click to expand</span>
               </figcaption>
             </figure>
           </div>
         </article>
 
         <!-- Project 3: Traffic Risk Intelligence -->
-        <article class="work-item" data-tags="ml" data-repo="Traffic-Risk-AI">
+        <article class="work-item" data-tags="ml" data-repo="Traffic-Risk-AI" id="proj-Traffic-Risk-AI">
           <div class="work-meta">
             <span class="work-num">03</span>
             <span class="work-stack">JavaScript · Leaflet · FastAPI · Scikit-Learn · Docker · PWA</span>
@@ -210,12 +298,16 @@
               </ul>
             </details>
             <figure class="work-media">
+              <div class="media-chrome">
+                <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="chrome-url">aryan740.github.io/Traffic-Risk-AI</span>
+                <span class="work-zoom-hint">Click to expand ⤢</span>
+              </div>
               <button class="work-media-btn" type="button" data-lightbox-src="https://raw.githubusercontent.com/aryan740/Traffic-Risk-AI/main/assets/traffic-risk-demo.gif" data-lightbox-caption="Live Open-Meteo weather auto-fill, 5-waypoint Leaflet route scan, and 7×24 risk heatmap." aria-label="Expand preview: Traffic Risk Intelligence">
                 <img src="https://raw.githubusercontent.com/aryan740/Traffic-Risk-AI/main/assets/traffic-risk-demo.gif" alt="Traffic Risk Intelligence dashboard with live Open-Meteo weather, Leaflet route map, and 7x24 heatmap" loading="lazy" />
               </button>
               <figcaption class="work-media-caption">
                 <span>Live Open-Meteo weather auto-fill, 5-waypoint Leaflet route scan, and 7×24 risk heatmap.</span>
-                <span class="work-zoom-hint">Click to expand</span>
               </figcaption>
             </figure>
           </div>
@@ -331,6 +423,19 @@
       </div>
     </section>
   </main>
+
+  <!-- Quick Command Palette -->
+  <div id="cmdPalette" class="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick navigation command menu" hidden>
+    <div class="cmd-backdrop" data-cmd-close></div>
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <span class="cmd-prompt" aria-hidden="true">/</span>
+        <input id="cmdInput" class="cmd-input" type="text" autocomplete="off" placeholder="Jump to project, theme, resume, or copy email…" />
+        <button id="cmdCloseBtn" class="cmd-esc" type="button" data-cmd-close>ESC</button>
+      </div>
+      <ul id="cmdList" class="cmd-list" role="listbox"></ul>
+    </div>
+  </div>
 
   <!-- Preview Lightbox -->
   <div id="mediaLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded project preview" hidden>
