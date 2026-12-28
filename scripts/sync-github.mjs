@@ -3,6 +3,15 @@ import path from 'node:path';
 
 const USERNAME = 'aryan740';
 const OUTPUT_PATH = path.resolve(process.cwd(), 'data', 'github-sync.json');
+const EXCLUDED_OWNERS = new Set(['anikaag100']);
+const EXCLUDED_REPOS = new Set([`${USERNAME}/${USERNAME}`]);
+
+function isExcludedRepo(fullName) {
+  if (!fullName) return true;
+  const lower = fullName.toLowerCase();
+  const [owner] = lower.split('/');
+  return EXCLUDED_REPOS.has(fullName) || EXCLUDED_OWNERS.has(owner);
+}
 
 function summarizeEvent(event) {
   const repoName = event?.repo?.name || '';
@@ -161,7 +170,7 @@ async function main() {
   const seenActivity = new Set();
 
   for (const event of Array.isArray(eventsRaw) ? eventsRaw : []) {
-    if (!event?.repo?.name || event.repo.name === `${USERNAME}/${USERNAME}`) continue;
+    if (!event?.repo?.name || isExcludedRepo(event.repo.name)) continue;
     const item = summarizeEvent(event);
     if (!item) continue;
     const dedupeKey = `${item.repo}:${item.date?.slice(0, 10)}:${item.summary}`;

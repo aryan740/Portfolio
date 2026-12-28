@@ -198,8 +198,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const EXCLUDED_ACTIVITY_OWNERS = new Set(['anikaag100']);
+
+    function isExcludedRepoFullName(fullName) {
+        if (!fullName) return false;
+        const [owner] = String(fullName).toLowerCase().split('/');
+        return EXCLUDED_ACTIVITY_OWNERS.has(owner);
+    }
+
     function summarizeGitHubEvent(ev) {
-        if (!ev || !ev.repo) return null;
+        if (!ev || !ev.repo || isExcludedRepoFullName(ev.repo.name)) return null;
         const repoName = ev.repo.name;
         const shortRepo = repoName.startsWith('aryan740/')
             ? repoName.replace('aryan740/', '')
@@ -348,7 +356,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!syncData) return;
 
         const repos = Array.isArray(syncData.repos) ? syncData.repos : [];
-        const activity = Array.isArray(syncData.activity) ? syncData.activity : [];
+        const activity = (Array.isArray(syncData.activity) ? syncData.activity : [])
+            .filter(item => !isExcludedRepoFullName(item.repo));
 
         // Update timestamps on featured projects
         repos.forEach(repo => {
@@ -447,7 +456,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function fetchLiveGitHubCache(username) {
-        const cacheKey = 'gh_live_cache_v1';
+        const cacheKey = 'gh_live_cache_v2';
         const now = Date.now();
         try {
             const raw = sessionStorage.getItem(cacheKey);

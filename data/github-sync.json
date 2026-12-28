@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-28T12:50:14.700Z",
+  "syncedAt": "2026-12-28T13:17:06.890Z",
   "user": {
     "login": "aryan740",
     "name": "Aryan",
@@ -10,6 +10,19 @@
     "followers": 0
   },
   "repos": [
+    {
+      "name": "Portfolio",
+      "fullName": "aryan740/Portfolio",
+      "description": "",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "homepage": "",
+      "topics": [],
+      "pushedAt": "2026-12-28T13:04:11Z",
+      "updatedAt": "2026-02-06T18:12:07Z",
+      "url": "https://github.com/aryan740/Portfolio"
+    },
     {
       "name": "aryan740",
       "fullName": "aryan740/aryan740",
@@ -48,19 +61,6 @@
       "pushedAt": "2026-12-25T11:51:50Z",
       "updatedAt": "2026-09-11T20:28:45Z",
       "url": "https://github.com/aryan740/ship-optima"
-    },
-    {
-      "name": "Portfolio",
-      "fullName": "aryan740/Portfolio",
-      "description": "",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "homepage": "",
-      "topics": [],
-      "pushedAt": "2026-12-12T12:27:46Z",
-      "updatedAt": "2026-02-06T18:12:07Z",
-      "url": "https://github.com/aryan740/Portfolio"
     },
     {
       "name": "Kanban-Project",
@@ -159,7 +159,7 @@
       "repo": "aryan740/Traffic-Risk-AI",
       "shortRepo": "Traffic-Risk-AI",
       "url": "https://github.com/aryan740/Traffic-Risk-AI",
-      "date": "2026-12-27T08:53:08Z",
+      "date": "2026-12-27T08:23:07Z",
       "summary": "Pushed 1 commit"
     },
     {
@@ -167,13 +167,6 @@
       "shortRepo": "ship-optima",
       "url": "https://github.com/aryan740/ship-optima",
       "date": "2026-12-25T11:28:15Z",
-      "summary": "Pushed 1 commit"
-    },
-    {
-      "repo": "anikaag100/ITDesk-Pro",
-      "shortRepo": "anikaag100/ITDesk-Pro",
-      "url": "https://github.com/anikaag100/ITDesk-Pro",
-      "date": "2026-12-22T09:59:52Z",
       "summary": "Pushed 1 commit"
     },
     {
@@ -196,6 +189,13 @@
       "url": "https://github.com/clipy-recorder/clipy",
       "date": "2026-11-28T15:30:02Z",
       "summary": "Forked repository"
+    },
+    {
+      "repo": "aryan740/React",
+      "shortRepo": "React",
+      "url": "https://github.com/aryan740/React",
+      "date": "2026-01-27T19:21:56Z",
+      "summary": "Updated JavaScript project"
     }
   ]
 }
