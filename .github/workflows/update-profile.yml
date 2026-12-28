@@ -1,0 +1,51 @@
+name: Update Profile Details
+
+on:
+  workflow_dispatch:
+    inputs:
+      headline:
+        description: 'Hero headline (leave blank to keep current)'
+        required: false
+      bio:
+        description: 'Short bio paragraph (leave blank to keep current)'
+        required: false
+      location:
+        description: 'Location line (leave blank to keep current)'
+        required: false
+      cgpa:
+        description: 'Current CGPA (leave blank to keep current)'
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Apply profile updates to data/profile.json
+        env:
+          INPUT_HEADLINE: ${{ github.event.inputs.headline }}
+          INPUT_BIO: ${{ github.event.inputs.bio }}
+          INPUT_LOCATION: ${{ github.event.inputs.location }}
+          INPUT_CGPA: ${{ github.event.inputs.cgpa }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const file = "data/profile.json";
+            const data = JSON.parse(fs.readFileSync(file, "utf8"));
+            if (process.env.INPUT_HEADLINE) data.headline.en = process.env.INPUT_HEADLINE;
+            if (process.env.INPUT_BIO) data.bio.en = process.env.INPUT_BIO;
+            if (process.env.INPUT_LOCATION) data.location.en = process.env.INPUT_LOCATION;
+            if (process.env.INPUT_CGPA) data.education.cgpa = process.env.INPUT_CGPA;
+            fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
+          '
+
+      - name: Commit updated profile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet data/profile.json || (git add data/profile.json && git commit -m "chore: update profile details" && git push)

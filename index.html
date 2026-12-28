@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Aryan Goyat — Frontend &amp; Full-Stack Developer</title>
-  <meta name="description" content="Aryan Goyat — B.Tech CSE student at SRMIST building React, Supabase, and full-stack web applications." />
+  <meta name="description" content="Aryan Goyat — B.Tech CSE student at SRMIST building React, Supabase, data visualization, and full-stack web applications." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1917'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23faf8f5' font-family='Georgia,serif' font-size='17' font-weight='700'%3EA%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,14 +49,14 @@
         I’m Aryan — a frontend &amp; full-stack developer building thoughtful web tools.
       </h1>
       <p class="lead" data-i18n="hero_desc">
-        I focus on fast, maintainable interfaces in React and Tailwind CSS, backed by PostgreSQL, Supabase, and Python APIs. Currently looking for software engineering and frontend roles.
+        I focus on fast, maintainable interfaces in React and Tailwind CSS, backed by PostgreSQL, Supabase, and FastAPI. Currently building interactive data apps and open to software engineering and frontend roles.
       </p>
 
       <div class="hero-links">
         <a class="primary-link" href="#work" data-i18n="btn_work">View selected work</a>
-        <a class="inline-link" href="mailto:aryangoyat2004@gmail.com">aryangoyat2004@gmail.com ↗</a>
-        <a class="inline-link" href="https://github.com/aryan740" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="inline-link" href="https://www.linkedin.com/in/aryan-goyat-35b985286/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="inline-link" id="heroEmailLink" href="mailto:aryangoyat2004@gmail.com">aryangoyat2004@gmail.com ↗</a>
+        <a class="inline-link" id="heroGithubLink" href="https://github.com/aryan740" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="inline-link" id="heroLinkedinLink" href="https://www.linkedin.com/in/aryan-goyat-35b985286/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </section>
 
@@ -73,12 +73,13 @@
         </div>
       </div>
 
-      <div class="work-list">
+      <div id="workList" class="work-list">
         <!-- Project 1: Synapse -->
-        <article class="work-item work-featured" data-tags="react">
+        <article class="work-item work-featured" data-tags="react" data-repo="Kanban-Project">
           <div class="work-meta">
             <span class="work-num">01</span>
             <span class="work-stack">React 19 · Tailwind CSS · Supabase · Vite</span>
+            <span class="work-updated" data-repo-updated="Kanban-Project"></span>
           </div>
           <div class="work-body">
             <div class="work-title-row">
@@ -98,48 +99,79 @@
         </article>
 
         <!-- Project 2: ShipOptima -->
-        <article class="work-item" data-tags="react">
+        <article class="work-item" data-tags="react" data-repo="ship-optima">
           <div class="work-meta">
             <span class="work-num">02</span>
-            <span class="work-stack">React · Vite · Tailwind CSS</span>
+            <span class="work-stack">React · d3-geo · Tailwind CSS · Vitest · Vite</span>
+            <span class="work-updated" data-repo-updated="ship-optima"></span>
           </div>
           <div class="work-body">
             <div class="work-title-row">
-              <h3>ShipOptima — Carrier &amp; SLA Breach Risk Optimizer</h3>
+              <h3>ShipOptima — Dynamic Carrier &amp; SLA Breach Risk Optimizer</h3>
               <div class="work-links">
                 <a href="https://aryan740.github.io/ship-optima/" target="_blank" rel="noopener">Live demo ↗</a>
                 <a href="https://github.com/aryan740/ship-optima" target="_blank" rel="noopener">Source ↗</a>
               </div>
             </div>
             <p class="work-summary" data-i18n="proj_shipoptima">
-              Logistics decision-support interface that weighs carrier freight fees against expected SLA breach penalties across transit corridors, letting dispatchers compare total risk-adjusted shipping cost interactively.
+              Decision-support freight workbench calibrated for Indian corridors departing the Delhi NCR hub. Models upfront freight fees vs. hourly SLA breach penalties on an interactive 36-state/UT India map (<code>d3-geo</code> + TopoJSON), with a penalty breakeven curve, OSRM road routing, IATA volumetric billing, and 10 Vitest unit tests in CI.
             </p>
+            <figure class="work-media">
+              <img src="https://raw.githubusercontent.com/aryan740/ship-optima/main/assets/shipoptima-demo.gif" alt="ShipOptima 36-state India corridor map, penalty breakeven chart, and scenario presets" loading="lazy" />
+            </figure>
           </div>
         </article>
 
-        <!-- Project 3: Traffic Risk Predictor -->
-        <article class="work-item" data-tags="ml">
+        <!-- Project 3: Traffic Risk Intelligence -->
+        <article class="work-item" data-tags="ml" data-repo="Traffic-Risk-AI">
           <div class="work-meta">
             <span class="work-num">03</span>
-            <span class="work-stack">JavaScript · Python · FastAPI · Scikit-Learn · Docker</span>
+            <span class="work-stack">JavaScript · Leaflet · FastAPI · Scikit-Learn · Docker · PWA</span>
+            <span class="work-updated" data-repo-updated="Traffic-Risk-AI"></span>
           </div>
           <div class="work-body">
             <div class="work-title-row">
-              <h3>Traffic Risk Predictor — Accident Severity ML App</h3>
+              <h3>Traffic Risk Intelligence — ML Severity &amp; Route Risk PWA</h3>
               <div class="work-links">
                 <a href="https://aryan740.github.io/Traffic-Risk-AI/" target="_blank" rel="noopener">Live demo ↗</a>
                 <a href="https://github.com/aryan740/Traffic-Risk-AI" target="_blank" rel="noopener">Source ↗</a>
               </div>
             </div>
             <p class="work-summary" data-i18n="proj_traffic">
-              Decoupled frontend calling a containerized FastAPI inference service deployed on Hugging Face Spaces. Uses a Random Forest classifier trained with SMOTE on weather, time-of-day, and road infrastructure features.
+              Installable predictive traffic telemetry PWA hosted on GitHub Pages calling a containerized FastAPI + Scikit-Learn API on Hugging Face Spaces. Features live Open-Meteo weather auto-fill, a 5-waypoint Leaflet Route Risk Analyzer, 24-hour risk curve, 7×24 weekly heatmap, and a tabbed Model Card with calibration and <code>/explain</code> support.
             </p>
+            <figure class="work-media">
+              <img src="https://raw.githubusercontent.com/aryan740/Traffic-Risk-AI/main/assets/traffic-risk-demo.gif" alt="Traffic Risk Intelligence dashboard with live Open-Meteo weather, Leaflet route map, and 7x24 heatmap" loading="lazy" />
+            </figure>
           </div>
         </article>
       </div>
 
+      <!-- Auto-Synced GitHub Activity & Repositories -->
+      <div id="activity" class="sync-block" aria-live="polite">
+        <div class="sync-head">
+          <h3 class="sync-title" data-i18n="sec_activity">Recent GitHub Activity</h3>
+          <span id="githubSyncStatus" class="sync-status">Synced from GitHub</span>
+        </div>
+
+        <div class="sync-grid">
+          <div>
+            <p class="sync-sublabel" data-i18n="sec_feed">Commits &amp; Contributions</p>
+            <ul id="githubActivityList" class="activity-list">
+              <li class="activity-placeholder">Loading recent commits…</li>
+            </ul>
+          </div>
+          <div>
+            <p class="sync-sublabel" data-i18n="sec_more_repos">Additional Repositories</p>
+            <div id="githubReposList" class="repo-list">
+              <p class="activity-placeholder">Loading synced repositories…</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <p class="more-work">
-        <a href="https://github.com/aryan740?tab=repositories" target="_blank" rel="noopener">Browse all repositories on GitHub ↗</a>
+        <a href="https://github.com/aryan740?tab=repositories" target="_blank" rel="noopener" data-i18n="browse_repos">Browse all repositories on GitHub ↗</a>
       </p>
     </section>
 
@@ -150,28 +182,28 @@
       <div class="details-grid">
         <div>
           <h2 data-i18n="nav_stack">Stack &amp; Tools</h2>
-          <dl class="stack-list">
+          <dl id="stackList" class="stack-list">
             <dt>Frontend</dt>
-            <dd>React, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Vite</dd>
+            <dd>React, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Vite, d3-geo, Leaflet, PWA</dd>
             <dt>Backend &amp; Data</dt>
-            <dd>Supabase (Auth, PostgreSQL, RLS, Realtime), FastAPI, MySQL</dd>
+            <dd>Supabase (Auth, PostgreSQL, RLS, Realtime), FastAPI, SQLite, MySQL</dd>
             <dt>Languages</dt>
-            <dd>JavaScript, C++ (DSA &amp; OOP), Python</dd>
-            <dt>Workflow</dt>
-            <dd>Git, GitHub Actions, Docker, ESLint, GitHub Pages, Vercel</dd>
+            <dd>JavaScript, C++ (DSA &amp; OOP), Python, SQL, C</dd>
+            <dt>Testing &amp; Deploy</dt>
+            <dd>Git, GitHub Actions, Vitest, Docker, ESLint, GitHub Pages, Vercel</dd>
           </dl>
         </div>
 
         <div id="education">
           <h2 data-i18n="nav_edu">Education</h2>
           <div class="edu-block">
-            <p class="edu-degree">B.Tech in Computer Science &amp; Engineering</p>
-            <p class="edu-school">SRM Institute of Science and Technology, Ghaziabad</p>
-            <p class="edu-meta">2023 – 2027 · CGPA 9.42</p>
+            <p id="eduDegree" class="edu-degree">B.Tech in Computer Science &amp; Engineering</p>
+            <p id="eduSchool" class="edu-school">SRM Institute of Science and Technology, Ghaziabad</p>
+            <p id="eduMeta" class="edu-meta">2023 – 2027 · CGPA 9.42</p>
           </div>
 
           <h2 class="sub-heading" data-i18n="sec_languages">Spoken Languages</h2>
-          <p class="muted-copy">English (Professional), Hindi (Native), German (A1)</p>
+          <p id="spokenLanguages" class="muted-copy">English (Professional), Hindi (Native), German (A1)</p>
         </div>
       </div>
     </section>
@@ -187,10 +219,10 @@
             If you’re hiring for a frontend or full-stack role, or want to chat about a project, send a note here or reach out directly.
           </p>
           <ul class="contact-list">
-            <li><span>Email</span> <a href="mailto:aryangoyat2004@gmail.com">aryangoyat2004@gmail.com</a></li>
-            <li><span>Phone</span> <a href="tel:+917404527004">+91 74045 27004</a></li>
-            <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/aryan-goyat-35b985286/" target="_blank" rel="noopener">linkedin.com/in/aryan-goyat-35b985286</a></li>
-            <li><span>GitHub</span> <a href="https://github.com/aryan740" target="_blank" rel="noopener">github.com/aryan740</a></li>
+            <li><span>Email</span> <a id="contactEmail" href="mailto:aryangoyat2004@gmail.com">aryangoyat2004@gmail.com</a></li>
+            <li><span>Phone</span> <a id="contactPhone" href="tel:+917404527004">+91 74045 27004</a></li>
+            <li><span>LinkedIn</span> <a id="contactLinkedin" href="https://www.linkedin.com/in/aryan-goyat-35b985286/" target="_blank" rel="noopener">linkedin.com/in/aryan-goyat-35b985286</a></li>
+            <li><span>GitHub</span> <a id="contactGithub" href="https://github.com/aryan740" target="_blank" rel="noopener">github.com/aryan740</a></li>
           </ul>
         </div>
 

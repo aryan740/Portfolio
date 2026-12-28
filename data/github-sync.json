@@ -1,0 +1,201 @@
+{
+  "syncedAt": "2026-12-28T12:50:14.700Z",
+  "user": {
+    "login": "aryan740",
+    "name": "Aryan",
+    "bio": null,
+    "location": null,
+    "blog": "",
+    "publicRepos": 12,
+    "followers": 0
+  },
+  "repos": [
+    {
+      "name": "aryan740",
+      "fullName": "aryan740/aryan740",
+      "description": "",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "homepage": "",
+      "topics": [],
+      "pushedAt": "2026-12-27T20:14:57Z",
+      "updatedAt": "2026-12-12T12:11:23Z",
+      "url": "https://github.com/aryan740/aryan740"
+    },
+    {
+      "name": "Traffic-Risk-AI",
+      "fullName": "aryan740/Traffic-Risk-AI",
+      "description": "Predictive traffic accident severity dashboard with live Open-Meteo weather, interactive route risk mapping, 7×24 weekly heatmaps, explainability, and PWA support.",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "homepage": "https://aryan740.github.io/Traffic-Risk-AI/",
+      "topics": [],
+      "pushedAt": "2026-12-27T08:53:07Z",
+      "updatedAt": "2026-12-27T09:23:09Z",
+      "url": "https://github.com/aryan740/Traffic-Risk-AI"
+    },
+    {
+      "name": "ship-optima",
+      "fullName": "aryan740/ship-optima",
+      "description": "A modular logistics decision-support workbench calibrated for Indian freight corridors departing the Delhi NCR hub. It models the trade-off between upfront carrier freight fees and",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "homepage": "https://aryan740.github.io/ship-optima/",
+      "topics": [],
+      "pushedAt": "2026-12-25T11:51:50Z",
+      "updatedAt": "2026-09-11T20:28:45Z",
+      "url": "https://github.com/aryan740/ship-optima"
+    },
+    {
+      "name": "Portfolio",
+      "fullName": "aryan740/Portfolio",
+      "description": "",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "homepage": "",
+      "topics": [],
+      "pushedAt": "2026-12-12T12:27:46Z",
+      "updatedAt": "2026-02-06T18:12:07Z",
+      "url": "https://github.com/aryan740/Portfolio"
+    },
+    {
+      "name": "Kanban-Project",
+      "fullName": "aryan740/Kanban-Project",
+      "description": "Synapse | Workspace Pipeline Matrix with granular audit trail telemetry.",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "homepage": "https://aryan740.github.io/Kanban-Project/",
+      "topics": [],
+      "pushedAt": "2026-12-12T11:38:47Z",
+      "updatedAt": "2026-09-10T20:08:03Z",
+      "url": "https://github.com/aryan740/Kanban-Project"
+    },
+    {
+      "name": "React",
+      "fullName": "aryan740/React",
+      "description": "",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "homepage": "",
+      "topics": [],
+      "pushedAt": "2026-01-27T19:21:56Z",
+      "updatedAt": "2026-01-27T19:22:00Z",
+      "url": "https://github.com/aryan740/React"
+    },
+    {
+      "name": "Currency-Convertor",
+      "fullName": "aryan740/Currency-Convertor",
+      "description": "",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "homepage": "",
+      "topics": [],
+      "pushedAt": "2025-12-22T12:43:36Z",
+      "updatedAt": "2025-12-22T12:43:40Z",
+      "url": "https://github.com/aryan740/Currency-Convertor"
+    },
+    {
+      "name": "Rock-Paper-Scissors",
+      "fullName": "aryan740/Rock-Paper-Scissors",
+      "description": "",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "homepage": "",
+      "topics": [],
+      "pushedAt": "2025-08-24T18:15:12Z",
+      "updatedAt": "2025-08-24T18:15:15Z",
+      "url": "https://github.com/aryan740/Rock-Paper-Scissors"
+    },
+    {
+      "name": "Tic-Tac-Toe",
+      "fullName": "aryan740/Tic-Tac-Toe",
+      "description": "A simple and responsive Tic-Tac-Toe game built with HTML, CSS, and JavaScript. Features include dynamic board resizing for mobile & desktop, win/draw detection, highlight animations for winning moves, and reset/new game functionality.",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "homepage": "",
+      "topics": [],
+      "pushedAt": "2025-08-23T14:45:43Z",
+      "updatedAt": "2025-08-23T14:45:46Z",
+      "url": "https://github.com/aryan740/Tic-Tac-Toe"
+    },
+    {
+      "name": "Tesla-Clone",
+      "fullName": "aryan740/Tesla-Clone",
+      "description": "",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "homepage": "",
+      "topics": [],
+      "pushedAt": "2025-07-16T09:23:25Z",
+      "updatedAt": "2025-07-16T09:23:28Z",
+      "url": "https://github.com/aryan740/Tesla-Clone"
+    },
+    {
+      "name": "LocalRepo",
+      "fullName": "aryan740/LocalRepo",
+      "description": "",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "homepage": "",
+      "topics": [],
+      "pushedAt": "2025-06-15T12:50:18Z",
+      "updatedAt": "2025-06-15T12:50:22Z",
+      "url": "https://github.com/aryan740/LocalRepo"
+    }
+  ],
+  "activity": [
+    {
+      "repo": "aryan740/Traffic-Risk-AI",
+      "shortRepo": "Traffic-Risk-AI",
+      "url": "https://github.com/aryan740/Traffic-Risk-AI",
+      "date": "2026-12-27T08:53:08Z",
+      "summary": "Pushed 1 commit"
+    },
+    {
+      "repo": "aryan740/ship-optima",
+      "shortRepo": "ship-optima",
+      "url": "https://github.com/aryan740/ship-optima",
+      "date": "2026-12-25T11:28:15Z",
+      "summary": "Pushed 1 commit"
+    },
+    {
+      "repo": "anikaag100/ITDesk-Pro",
+      "shortRepo": "anikaag100/ITDesk-Pro",
+      "url": "https://github.com/anikaag100/ITDesk-Pro",
+      "date": "2026-12-22T09:59:52Z",
+      "summary": "Pushed 1 commit"
+    },
+    {
+      "repo": "aryan740/Kanban-Project",
+      "shortRepo": "Kanban-Project",
+      "url": "https://github.com/aryan740/Kanban-Project",
+      "date": "2026-12-12T11:01:06Z",
+      "summary": "Pushed 1 commit"
+    },
+    {
+      "repo": "aryan740/Portfolio",
+      "shortRepo": "Portfolio",
+      "url": "https://github.com/aryan740/Portfolio",
+      "date": "2026-12-12T12:20:08Z",
+      "summary": "Pushed 1 commit"
+    },
+    {
+      "repo": "clipy-recorder/clipy",
+      "shortRepo": "clipy-recorder/clipy",
+      "url": "https://github.com/clipy-recorder/clipy",
+      "date": "2026-11-28T15:30:02Z",
+      "summary": "Forked repository"
+    }
+  ]
+}

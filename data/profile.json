@@ -1,0 +1,97 @@
+{
+  "githubUsername": "aryan740",
+  "name": "Aryan Goyat",
+  "location": {
+    "en": "Delhi NCR, India · B.Tech CSE @ SRMIST",
+    "de": "Delhi NCR, Indien · B.Tech CSE @ SRMIST"
+  },
+  "headline": {
+    "en": "I’m Aryan — a frontend & full-stack developer building thoughtful web tools.",
+    "de": "Ich bin Aryan — Frontend- & Full-Stack-Entwickler für klare, schnelle Web-Tools."
+  },
+  "bio": {
+    "en": "I focus on fast, maintainable interfaces in React and Tailwind CSS, backed by PostgreSQL, Supabase, and FastAPI. Currently building interactive data apps and open to software engineering and frontend roles.",
+    "de": "Mein Fokus liegt auf wartbaren Interfaces mit React und Tailwind CSS, kombiniert mit PostgreSQL, Supabase und FastAPI. Derzeit offen für Software-Engineering- und Frontend-Rollen."
+  },
+  "contact": {
+    "email": "aryangoyat2004@gmail.com",
+    "phone": "+91 74045 27004",
+    "phoneDisplay": "+91 74045 27004",
+    "github": "https://github.com/aryan740",
+    "linkedin": "https://www.linkedin.com/in/aryan-goyat-35b985286/",
+    "linkedinLabel": "linkedin.com/in/aryan-goyat-35b985286"
+  },
+  "education": {
+    "degree": "B.Tech in Computer Science & Engineering",
+    "school": "SRM Institute of Science and Technology, Ghaziabad",
+    "period": "2023 – 2027",
+    "cgpa": "9.42",
+    "languages": "English (Professional), Hindi (Native), German (A1)"
+  },
+  "stack": [
+    {
+      "label": "Frontend",
+      "items": "React, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Vite, d3-geo, Leaflet, PWA"
+    },
+    {
+      "label": "Backend & Data",
+      "items": "Supabase (Auth, PostgreSQL, RLS, Realtime), FastAPI, SQLite, MySQL"
+    },
+    {
+      "label": "Languages",
+      "items": "JavaScript, C++ (DSA & OOP), Python, SQL, C"
+    },
+    {
+      "label": "Testing & Deploy",
+      "items": "Git, GitHub Actions, Vitest, Docker, ESLint, GitHub Pages, Vercel"
+    }
+  ],
+  "featuredProjects": [
+    {
+      "repo": "Kanban-Project",
+      "title": "Synapse — Real-Time Team Kanban Board",
+      "tags": ["react"],
+      "stack": "React 19 · Tailwind CSS · Supabase · Vite",
+      "liveUrl": "https://aryan740.github.io/Kanban-Project/",
+      "liveLabel": "Live app",
+      "repoUrl": "https://github.com/aryan740/Kanban-Project",
+      "demoGif": "https://raw.githubusercontent.com/aryan740/Kanban-Project/main/docs/board-demo.gif",
+      "fallbackGif": "assets/synapse-demo.gif",
+      "demoAlt": "Synapse Kanban board demo moving a task between columns and filtering by priority",
+      "summary": {
+        "en": "Multi-tenant Kanban board for teams to organize tasks across five columns with live database sync via Supabase Realtime. Supports drag-and-drop, touch drag, keyboard navigation, invite links (<code>?join=</code>), role permissions (admin, manager, employee), checklists, comments, trash recovery, and CSV/JSON timeline exports.",
+        "de": "Mandantenfähiges Kanban-Board für Teams mit fünf Spalten und Live-Synchronisierung über Supabase Realtime. Unterstützt Drag-and-Drop, Touch, Tastaturnavigation, Einladungslinks (<code>?join=</code>), Rollenrechte, Checklisten, Kommentare, Papierkorb-Wiederherstellung und CSV/JSON-Export."
+      }
+    },
+    {
+      "repo": "ship-optima",
+      "title": "ShipOptima — Dynamic Carrier & SLA Breach Risk Optimizer",
+      "tags": ["react"],
+      "stack": "React · d3-geo · Tailwind CSS · Vitest · Vite",
+      "liveUrl": "https://aryan740.github.io/ship-optima/",
+      "liveLabel": "Live demo",
+      "repoUrl": "https://github.com/aryan740/ship-optima",
+      "demoGif": "https://raw.githubusercontent.com/aryan740/ship-optima/main/assets/shipoptima-demo.gif",
+      "demoAlt": "ShipOptima 36-state India corridor map, penalty breakeven chart, and scenario presets",
+      "summary": {
+        "en": "Decision-support freight workbench calibrated for Indian corridors departing the Delhi NCR hub. Models upfront freight fees vs. hourly SLA breach penalties on an interactive 36-state/UT India map (<code>d3-geo</code> + TopoJSON), with a penalty breakeven curve, OSRM road routing, IATA volumetric billing, and 10 Vitest unit tests in CI.",
+        "de": "Logistik-Entscheidungstool für indische Korridore ab Delhi NCR. Vergleicht Frachtkosten und erwartete SLA-Verzugsstrafen auf einer interaktiven 36-Staaten-Karte (<code>d3-geo</code> + TopoJSON) inklusive Break-Even-Kurve, OSRM-Routing, IATA-Volumengewicht und 10 Vitest-Tests."
+      }
+    },
+    {
+      "repo": "Traffic-Risk-AI",
+      "title": "Traffic Risk Intelligence — ML Severity & Route Risk PWA",
+      "tags": ["ml"],
+      "stack": "JavaScript · Leaflet · FastAPI · Scikit-Learn · Docker · PWA",
+      "liveUrl": "https://aryan740.github.io/Traffic-Risk-AI/",
+      "liveLabel": "Live demo",
+      "repoUrl": "https://github.com/aryan740/Traffic-Risk-AI",
+      "demoGif": "https://raw.githubusercontent.com/aryan740/Traffic-Risk-AI/main/assets/traffic-risk-demo.gif",
+      "demoAlt": "Traffic Risk Intelligence dashboard with live Open-Meteo weather, Leaflet route map, and 7x24 heatmap",
+      "summary": {
+        "en": "Installable predictive traffic telemetry PWA hosted on GitHub Pages calling a containerized FastAPI + Scikit-Learn API on Hugging Face Spaces. Features live Open-Meteo weather auto-fill, a 5-waypoint Leaflet Route Risk Analyzer, 24-hour risk curve, 7×24 weekly heatmap, and a tabbed Model Card with calibration and <code>/explain</code> support.",
+        "de": "Installierbare Traffic-Risk-PWA auf GitHub Pages mit containerisierter FastAPI- &amp; Scikit-Learn-API auf Hugging Face Spaces. Bietet Live-Wetter über Open-Meteo, einen 5-Wegpunkte-Leaflet-Routen-Analyzer, 24h-Risikokurve, 7×24-Wochen-Heatmap und eine Model Card mit Kalibrierung."
+      }
+    }
+  ]
+}
