@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aryan Goyat — Resume / CV</title>
+  <meta name="description" content="Resume for Aryan Goyat — B.Tech CSE student at SRMIST building React, Supabase, data visualization, and full-stack web applications." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1917'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23faf8f5' font-family='Georgia,serif' font-size='17' font-weight='700'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="resume-body">
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">← Aryan Goyat</a>
+      <div class="header-actions">
+        <button id="printResumeBtn" class="primary-link resume-print-btn" type="button">Save / Print PDF</button>
+        <button id="themeToggle" class="text-btn" type="button" aria-label="Toggle color theme">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container resume-sheet">
+    <header class="resume-head">
+      <h1 id="resName">Aryan Goyat</h1>
+      <p class="resume-meta" id="resMeta">
+        Delhi NCR, India ·
+        <a href="mailto:aryangoyat2004@gmail.com">aryangoyat2004@gmail.com</a> ·
+        <a href="tel:+917404527004">+91 74045 27004</a> ·
+        <a href="https://github.com/aryan740" target="_blank" rel="noopener">github.com/aryan740</a> ·
+        <a href="https://www.linkedin.com/in/aryan-goyat-35b985286/" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+      <p class="resume-summary" id="resBio">
+        Frontend &amp; full-stack developer focused on fast, maintainable interfaces in React and Tailwind CSS, backed by PostgreSQL, Supabase, and FastAPI.
+      </p>
+    </header>
+
+    <section class="resume-section">
+      <h2>Education</h2>
+      <div class="resume-row">
+        <div>
+          <strong id="resEduDegree">B.Tech in Computer Science &amp; Engineering</strong>
+          <div class="resume-sub" id="resEduSchool">SRM Institute of Science and Technology, Ghaziabad</div>
+        </div>
+        <span class="resume-period" id="resEduMeta">2023 – 2027 · CGPA 9.42</span>
+      </div>
+    </section>
+
+    <section class="resume-section">
+      <h2>Selected Projects</h2>
+      <div id="resProjects" class="resume-projects">
+        <article class="resume-proj">
+          <div class="resume-row">
+            <strong>Synapse — Real-Time Team Kanban Board</strong>
+            <span class="resume-period">React 19 · Supabase · Tailwind CSS · Vite</span>
+          </div>
+          <p>
+            Multi-tenant 5-column Kanban board synced via Supabase Realtime with optimistic drag-and-drop, touch drag, invite links (<code>?join=</code>), role-based Row-Level Security (admin, manager, employee), checklists, comments, trash recovery, and CSV/JSON exports.
+          </p>
+          <p class="resume-proj-links">
+            <a href="https://aryan740.github.io/Kanban-Project/" target="_blank" rel="noopener">Live app (sign-in required)</a> ·
+            <a href="https://github.com/aryan740/Kanban-Project" target="_blank" rel="noopener">github.com/aryan740/Kanban-Project</a>
+          </p>
+        </article>
+
+        <article class="resume-proj">
+          <div class="resume-row">
+            <strong>ShipOptima — Dynamic Carrier &amp; SLA Breach Risk Optimizer</strong>
+            <span class="resume-period">React · d3-geo · Tailwind CSS · Vitest</span>
+          </div>
+          <p>
+            Decision-support freight workbench calibrated for Indian corridors departing Delhi NCR. Models freight fees vs. hourly SLA penalties across an interactive 36-state/UT <code>d3-geo</code> TopoJSON map with OSRM road routing, IATA volumetric billing, penalty breakeven curve, and 10 Vitest unit tests in CI.
+          </p>
+          <p class="resume-proj-links">
+            <a href="https://aryan740.github.io/ship-optima/" target="_blank" rel="noopener">Live demo</a> ·
+            <a href="https://github.com/aryan740/ship-optima" target="_blank" rel="noopener">github.com/aryan740/ship-optima</a>
+          </p>
+        </article>
+
+        <article class="resume-proj">
+          <div class="resume-row">
+            <strong>Traffic Risk Intelligence — ML Severity &amp; Route Risk PWA</strong>
+            <span class="resume-period">JavaScript · Leaflet · FastAPI · Scikit-Learn · Docker · PWA</span>
+          </div>
+          <p>
+            Installable PWA on GitHub Pages calling a Dockerized FastAPI + Scikit-Learn inference service on Hugging Face Spaces. Combines live Open-Meteo weather auto-fill, 5-waypoint Leaflet route scoring, 24h risk curve, 7×24 weekly heatmap, and a calibrated SMOTE Model Card with <code>/explain</code> attribution.
+          </p>
+          <p class="resume-proj-links">
+            <a href="https://aryan740.github.io/Traffic-Risk-AI/" target="_blank" rel="noopener">Live demo</a> ·
+            <a href="https://github.com/aryan740/Traffic-Risk-AI" target="_blank" rel="noopener">github.com/aryan740/Traffic-Risk-AI</a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="resume-section">
+      <h2>Technical Skills &amp; Languages</h2>
+      <dl id="resStack" class="stack-list">
+        <dt>Frontend</dt>
+        <dd>React, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Vite, d3-geo, Leaflet, PWA</dd>
+        <dt>Backend &amp; Data</dt>
+        <dd>Supabase (Auth, PostgreSQL, RLS, Realtime), FastAPI, SQLite, MySQL</dd>
+        <dt>Languages</dt>
+        <dd>JavaScript, C++ (DSA &amp; OOP), Python, SQL, C</dd>
+        <dt>Testing &amp; Deploy</dt>
+        <dd>Git, GitHub Actions, Vitest, Docker, ESLint, GitHub Pages, Vercel</dd>
+        <dt>Spoken</dt>
+        <dd>English (Professional), Hindi (Native), German (A1)</dd>
+      </dl>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const printBtn = document.getElementById('printResumeBtn');
+
+      const savedTheme = localStorage.getItem('portfolio_theme') === 'dark' ? 'dark' : 'light';
+      html.setAttribute('data-theme', savedTheme);
+      if (themeToggle) {
+        themeToggle.textContent = savedTheme === 'dark' ? 'Light' : 'Dark';
+        themeToggle.addEventListener('click', () => {
+          const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          html.setAttribute('data-theme', next);
+          localStorage.setItem('portfolio_theme', next);
+          themeToggle.textContent = next === 'dark' ? 'Light' : 'Dark';
+        });
+      }
+
+      if (printBtn) {
+        printBtn.addEventListener('click', () => window.print());
+      }
+
+      fetch('data/profile.json', { cache: 'no-cache' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(p => {
+          if (!p) return;
+          const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          if (p.name) document.getElementById('resName').textContent = p.name;
+          if (p.bio?.en) document.getElementById('resBio').textContent = p.bio.en;
+          if (p.education) {
+            document.getElementById('resEduDegree').textContent = p.education.degree || '';
+            document.getElementById('resEduSchool').textContent = p.education.school || '';
+            document.getElementById('resEduMeta').textContent = p.education.cgpa
+              ? `${p.education.period} · CGPA ${p.education.cgpa}`
+              : p.education.period;
+          }
+          if (Array.isArray(p.stack)) {
+            const dl = document.getElementById('resStack');
+            dl.innerHTML = p.stack
+              .map(s => `<dt>${esc(s.label)}</dt><dd>${esc(s.items)}</dd>`)
+              .join('') + (p.education?.languages ? `<dt>Spoken</dt><dd>${esc(p.education.languages)}</dd>` : '');
+          }
+          if (Array.isArray(p.featuredProjects)) {
+            const box = document.getElementById('resProjects');
+            box.innerHTML = p.featuredProjects.map(proj => {
+              const title = proj.title?.en || proj.title || '';
+              const liveLabel = proj.liveLabel?.en || proj.liveLabel || 'Live demo';
+              const summary = proj.summary?.en || '';
+              return `
+        <article class="resume-proj">
+          <div class="resume-row">
+            <strong>${esc(title)}</strong>
+            <span class="resume-period">${esc(proj.stack)}</span>
+          </div>
+          <p>${summary}</p>
+          <p class="resume-proj-links">
+            ${proj.liveUrl ? `<a href="${esc(proj.liveUrl)}" target="_blank" rel="noopener">${esc(liveLabel)}</a> · ` : ''}
+            ${proj.repoUrl ? `<a href="${esc(proj.repoUrl)}" target="_blank" rel="noopener">${esc(proj.repoUrl.replace('https://', ''))}</a>` : ''}
+          </p>
+        </article>`;
+            }).join('');
+          }
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>

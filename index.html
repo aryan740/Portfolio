@@ -5,6 +5,22 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Aryan Goyat — Frontend &amp; Full-Stack Developer</title>
   <meta name="description" content="Aryan Goyat — B.Tech CSE student at SRMIST building React, Supabase, data visualization, and full-stack web applications." />
+  <meta name="theme-color" content="#faf8f5" />
+  <link rel="canonical" href="https://aryan740.github.io/Portfolio/" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aryan740.github.io/Portfolio/" />
+  <meta property="og:title" content="Aryan Goyat — Frontend &amp; Full-Stack Developer" />
+  <meta property="og:description" content="React, Supabase, d3-geo, and FastAPI web applications by Aryan Goyat (B.Tech CSE @ SRMIST), auto-synced with GitHub." />
+  <meta property="og:image" content="https://aryan740.github.io/Portfolio/assets/synapse-demo.gif" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aryan Goyat — Frontend &amp; Full-Stack Developer" />
+  <meta name="twitter:description" content="React, Supabase, d3-geo, and FastAPI web applications by Aryan Goyat, auto-synced with GitHub." />
+  <meta name="twitter:image" content="https://aryan740.github.io/Portfolio/assets/synapse-demo.gif" />
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1917'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23faf8f5' font-family='Georgia,serif' font-size='17' font-weight='700'%3EA%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +29,7 @@
 </head>
 <body>
   <header class="site-header">
+    <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
     <div class="container header-inner">
       <a class="brand" href="#home">Aryan Goyat</a>
 
@@ -54,6 +71,7 @@
 
       <div class="hero-links">
         <a class="primary-link" href="#work" data-i18n="btn_work">View selected work</a>
+        <a class="inline-link" id="heroResumeLink" href="resume.html" data-i18n="link_resume">Resume ↗</a>
         <a class="inline-link" id="heroEmailLink" href="mailto:aryangoyat2004@gmail.com">aryangoyat2004@gmail.com ↗</a>
         <a class="inline-link" id="heroGithubLink" href="https://github.com/aryan740" target="_blank" rel="noopener">GitHub ↗</a>
         <a class="inline-link" id="heroLinkedinLink" href="https://www.linkedin.com/in/aryan-goyat-35b985286/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -67,7 +85,7 @@
       <div class="section-head">
         <h2 data-i18n="nav_work">Selected Work</h2>
         <div class="filter-bar" role="toolbar" aria-label="Filter projects">
-          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true" data-i18n="filter_all">All</button>
           <button class="filter-btn" type="button" data-filter="react" aria-pressed="false">React &amp; Supabase</button>
           <button class="filter-btn" type="button" data-filter="ml" aria-pressed="false">Python &amp; ML</button>
         </div>
@@ -85,15 +103,34 @@
             <div class="work-title-row">
               <h3>Synapse — Real-Time Team Kanban Board</h3>
               <div class="work-links">
-                <a href="https://aryan740.github.io/Kanban-Project/" target="_blank" rel="noopener">Live app ↗</a>
+                <a href="https://aryan740.github.io/Kanban-Project/" target="_blank" rel="noopener">Live app (sign-in required) ↗</a>
                 <a href="https://github.com/aryan740/Kanban-Project" target="_blank" rel="noopener">Source ↗</a>
               </div>
             </div>
             <p class="work-summary" data-i18n="proj_synapse">
               Multi-tenant Kanban board for teams to organize tasks across five columns with live database sync via Supabase Realtime. Supports drag-and-drop, touch drag, keyboard navigation, invite links (<code>?join=</code>), role permissions (admin, manager, employee), checklists, comments, trash recovery, and CSV/JSON timeline exports.
             </p>
+            <ul class="work-highlights">
+              <li>5-column Realtime sync</li>
+              <li>Role-based RLS</li>
+              <li>Soft-delete trash &amp; export</li>
+            </ul>
+            <details class="work-arch">
+              <summary data-i18n="arch_toggle">Architecture &amp; engineering notes</summary>
+              <ul>
+                <li>Optimistic state updates paired with Supabase Postgres Changes subscriptions handle multi-tab sync and soft deletes without page reloads.</li>
+                <li>Row-Level Security policies scope workspaces by org ID, while modal inputs enforce employee-only checklist progress vs. manager/admin edits.</li>
+                <li>Live deployment requires workspace sign-in to protect multi-tenant data; the full board walkthrough is captured directly in the preview below.</li>
+              </ul>
+            </details>
             <figure class="work-media">
-              <img src="assets/synapse-demo.gif" alt="Synapse Kanban board demo moving a task between columns and filtering by priority" loading="lazy" />
+              <button class="work-media-btn" type="button" data-lightbox-src="assets/synapse-demo.gif" data-lightbox-caption="Recorded session: moving a card across columns and filtering by priority." aria-label="Expand preview: Synapse">
+                <img src="assets/synapse-demo.gif" alt="Synapse Kanban board demo moving a task between columns and filtering by priority" loading="lazy" />
+              </button>
+              <figcaption class="work-media-caption">
+                <span>Recorded session: moving a card across columns and filtering by priority.</span>
+                <span class="work-zoom-hint">Click to expand</span>
+              </figcaption>
             </figure>
           </div>
         </article>
@@ -116,8 +153,27 @@
             <p class="work-summary" data-i18n="proj_shipoptima">
               Decision-support freight workbench calibrated for Indian corridors departing the Delhi NCR hub. Models upfront freight fees vs. hourly SLA breach penalties on an interactive 36-state/UT India map (<code>d3-geo</code> + TopoJSON), with a penalty breakeven curve, OSRM road routing, IATA volumetric billing, and 10 Vitest unit tests in CI.
             </p>
+            <ul class="work-highlights">
+              <li>36 states &amp; UTs (d3-geo)</li>
+              <li>OSRM + Haversine fallback</li>
+              <li>10 Vitest unit specs</li>
+            </ul>
+            <details class="work-arch">
+              <summary data-i18n="arch_toggle">Architecture &amp; engineering notes</summary>
+              <ul>
+                <li>Renders clean SVG geometry from TopoJSON via d3-geo without heavy map-tile dependencies, keeping corridor zoom and risk coloring responsive.</li>
+                <li>Fetches live road distance via OSRM and drops cleanly to Haversine estimation if routing endpoints throttle or time out.</li>
+                <li>Cost, volumetric weight (IATA divisor), and breakeven calculation helpers are isolated and guarded by 10 automated Vitest specs on push.</li>
+              </ul>
+            </details>
             <figure class="work-media">
-              <img src="https://raw.githubusercontent.com/aryan740/ship-optima/main/assets/shipoptima-demo.gif" alt="ShipOptima 36-state India corridor map, penalty breakeven chart, and scenario presets" loading="lazy" />
+              <button class="work-media-btn" type="button" data-lightbox-src="https://raw.githubusercontent.com/aryan740/ship-optima/main/assets/shipoptima-demo.gif" data-lightbox-caption="Interactive 36-state/UT corridor map, penalty breakeven chart, and preset scenarios." aria-label="Expand preview: ShipOptima">
+                <img src="https://raw.githubusercontent.com/aryan740/ship-optima/main/assets/shipoptima-demo.gif" alt="ShipOptima 36-state India corridor map, penalty breakeven chart, and scenario presets" loading="lazy" />
+              </button>
+              <figcaption class="work-media-caption">
+                <span>Interactive 36-state/UT corridor map, penalty breakeven chart, and preset scenarios.</span>
+                <span class="work-zoom-hint">Click to expand</span>
+              </figcaption>
             </figure>
           </div>
         </article>
@@ -140,8 +196,27 @@
             <p class="work-summary" data-i18n="proj_traffic">
               Installable predictive traffic telemetry PWA hosted on GitHub Pages calling a containerized FastAPI + Scikit-Learn API on Hugging Face Spaces. Features live Open-Meteo weather auto-fill, a 5-waypoint Leaflet Route Risk Analyzer, 24-hour risk curve, 7×24 weekly heatmap, and a tabbed Model Card with calibration and <code>/explain</code> support.
             </p>
+            <ul class="work-highlights">
+              <li>Installable PWA</li>
+              <li>Calibrated SMOTE + /explain</li>
+              <li>Live Open-Meteo + Leaflet</li>
+            </ul>
+            <details class="work-arch">
+              <summary data-i18n="arch_toggle">Architecture &amp; engineering notes</summary>
+              <ul>
+                <li>Decoupled static PWA frontend on GitHub Pages calls a Dockerized FastAPI backend on Hugging Face Spaces with calibrated SMOTE Random Forest probabilities.</li>
+                <li>Combines Open-Meteo live weather feeds with a 5-waypoint Leaflet sampler to project route-level risk across a 24-hour curve and 7×24 matrix.</li>
+                <li>Exposes an /explain endpoint and tabbed Model Card so users inspect per-feature drivers instead of treating risk scores as a black box.</li>
+              </ul>
+            </details>
             <figure class="work-media">
-              <img src="https://raw.githubusercontent.com/aryan740/Traffic-Risk-AI/main/assets/traffic-risk-demo.gif" alt="Traffic Risk Intelligence dashboard with live Open-Meteo weather, Leaflet route map, and 7x24 heatmap" loading="lazy" />
+              <button class="work-media-btn" type="button" data-lightbox-src="https://raw.githubusercontent.com/aryan740/Traffic-Risk-AI/main/assets/traffic-risk-demo.gif" data-lightbox-caption="Live Open-Meteo weather auto-fill, 5-waypoint Leaflet route scan, and 7×24 risk heatmap." aria-label="Expand preview: Traffic Risk Intelligence">
+                <img src="https://raw.githubusercontent.com/aryan740/Traffic-Risk-AI/main/assets/traffic-risk-demo.gif" alt="Traffic Risk Intelligence dashboard with live Open-Meteo weather, Leaflet route map, and 7x24 heatmap" loading="lazy" />
+              </button>
+              <figcaption class="work-media-caption">
+                <span>Live Open-Meteo weather auto-fill, 5-waypoint Leaflet route scan, and 7×24 risk heatmap.</span>
+                <span class="work-zoom-hint">Click to expand</span>
+              </figcaption>
             </figure>
           </div>
         </article>
@@ -162,7 +237,7 @@
             </ul>
           </div>
           <div>
-            <p class="sync-sublabel" data-i18n="sec_more_repos">Additional Repositories</p>
+            <p class="sync-sublabel" data-i18n="sec_more_repos">Repository &amp; Sync Status</p>
             <div id="githubReposList" class="repo-list">
               <p class="activity-placeholder">Loading synced repositories…</p>
             </div>
@@ -219,8 +294,15 @@
             If you’re hiring for a frontend or full-stack role, or want to chat about a project, send a note here or reach out directly.
           </p>
           <ul class="contact-list">
-            <li><span>Email</span> <a id="contactEmail" href="mailto:aryangoyat2004@gmail.com">aryangoyat2004@gmail.com</a></li>
+            <li>
+              <span>Email</span>
+              <div class="contact-inline-row">
+                <a id="contactEmail" href="mailto:aryangoyat2004@gmail.com">aryangoyat2004@gmail.com</a>
+                <button id="copyEmailBtn" class="copy-btn" type="button" aria-label="Copy email address" data-email="aryangoyat2004@gmail.com">Copy</button>
+              </div>
+            </li>
             <li><span>Phone</span> <a id="contactPhone" href="tel:+917404527004">+91 74045 27004</a></li>
+            <li><span>Resume</span> <a href="resume.html" data-i18n="link_resume_plain">View &amp; Print CV ↗</a></li>
             <li><span>LinkedIn</span> <a id="contactLinkedin" href="https://www.linkedin.com/in/aryan-goyat-35b985286/" target="_blank" rel="noopener">linkedin.com/in/aryan-goyat-35b985286</a></li>
             <li><span>GitHub</span> <a id="contactGithub" href="https://github.com/aryan740" target="_blank" rel="noopener">github.com/aryan740</a></li>
           </ul>
@@ -250,12 +332,23 @@
     </section>
   </main>
 
+  <!-- Preview Lightbox -->
+  <div id="mediaLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded project preview" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <figure class="lightbox-content">
+      <button id="lightboxCloseBtn" class="lightbox-close" type="button" aria-label="Close preview" data-lightbox-close>Close (Esc)</button>
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption" class="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© <span id="year"></span> Aryan Goyat</span>
       <div class="footer-links">
         <a href="#work" data-i18n="nav_work">Work</a>
         <a href="#stack" data-i18n="nav_stack">Stack</a>
+        <a href="resume.html" data-i18n="link_resume_plain">Resume</a>
         <a href="#contact" data-i18n="nav_contact">Contact</a>
       </div>
     </div>

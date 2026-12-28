@@ -1,6 +1,7 @@
 {
   "githubUsername": "aryan740",
   "name": "Aryan Goyat",
+  "resumeUrl": "resume.html",
   "location": {
     "en": "Delhi NCR, India · B.Tech CSE @ SRMIST",
     "de": "Delhi NCR, Indien · B.Tech CSE @ SRMIST"
@@ -49,48 +50,126 @@
   "featuredProjects": [
     {
       "repo": "Kanban-Project",
-      "title": "Synapse — Real-Time Team Kanban Board",
+      "title": {
+        "en": "Synapse — Real-Time Team Kanban Board",
+        "de": "Synapse — Echtzeit-Kanban-Board für Teams"
+      },
       "tags": ["react"],
       "stack": "React 19 · Tailwind CSS · Supabase · Vite",
       "liveUrl": "https://aryan740.github.io/Kanban-Project/",
-      "liveLabel": "Live app",
+      "liveLabel": {
+        "en": "Live app (sign-in required)",
+        "de": "Live-App (Anmeldung nötig)"
+      },
       "repoUrl": "https://github.com/aryan740/Kanban-Project",
       "demoGif": "https://raw.githubusercontent.com/aryan740/Kanban-Project/main/docs/board-demo.gif",
       "fallbackGif": "assets/synapse-demo.gif",
       "demoAlt": "Synapse Kanban board demo moving a task between columns and filtering by priority",
+      "caption": {
+        "en": "Recorded session: moving a card across columns and filtering by priority.",
+        "de": "Aufnahme: Karte zwischen Spalten verschieben und nach Priorität filtern."
+      },
+      "highlights": {
+        "en": ["5-column Realtime sync", "Role-based RLS", "Soft-delete trash & export"],
+        "de": ["5-Spalten-Echtzeit-Sync", "Rollenbasiertes RLS", "Papierkorb & Export"]
+      },
       "summary": {
         "en": "Multi-tenant Kanban board for teams to organize tasks across five columns with live database sync via Supabase Realtime. Supports drag-and-drop, touch drag, keyboard navigation, invite links (<code>?join=</code>), role permissions (admin, manager, employee), checklists, comments, trash recovery, and CSV/JSON timeline exports.",
         "de": "Mandantenfähiges Kanban-Board für Teams mit fünf Spalten und Live-Synchronisierung über Supabase Realtime. Unterstützt Drag-and-Drop, Touch, Tastaturnavigation, Einladungslinks (<code>?join=</code>), Rollenrechte, Checklisten, Kommentare, Papierkorb-Wiederherstellung und CSV/JSON-Export."
+      },
+      "architecture": {
+        "en": [
+          "Optimistic state updates paired with Supabase Postgres Changes subscriptions handle multi-tab sync and soft deletes without page reloads.",
+          "Row-Level Security policies scope workspaces by org ID, while modal inputs enforce employee-only checklist progress vs. manager/admin edits.",
+          "Live deployment requires workspace sign-in to protect multi-tenant data; the full board walkthrough is captured directly in the preview below."
+        ],
+        "de": [
+          "Optimistische State-Updates und Supabase Postgres Changes synchronisieren Änderungen und Soft-Deletes ohne Neuladen.",
+          "Row-Level Security trennt Workspaces nach Org-ID; das Modal unterscheidet Mitarbeiter-Checklisten von Manager-/Admin-Rechten.",
+          "Die Live-Demo erfordert aus Datenschutzgründen eine Anmeldung; der komplette Workflow ist unten in der Vorschau zu sehen."
+        ]
       }
     },
     {
       "repo": "ship-optima",
-      "title": "ShipOptima — Dynamic Carrier & SLA Breach Risk Optimizer",
+      "title": {
+        "en": "ShipOptima — Dynamic Carrier & SLA Breach Risk Optimizer",
+        "de": "ShipOptima — Fracht- & SLA-Risiko-Optimierer"
+      },
       "tags": ["react"],
       "stack": "React · d3-geo · Tailwind CSS · Vitest · Vite",
       "liveUrl": "https://aryan740.github.io/ship-optima/",
-      "liveLabel": "Live demo",
+      "liveLabel": {
+        "en": "Live demo",
+        "de": "Live-Demo"
+      },
       "repoUrl": "https://github.com/aryan740/ship-optima",
       "demoGif": "https://raw.githubusercontent.com/aryan740/ship-optima/main/assets/shipoptima-demo.gif",
       "demoAlt": "ShipOptima 36-state India corridor map, penalty breakeven chart, and scenario presets",
+      "caption": {
+        "en": "Interactive 36-state/UT corridor map, penalty breakeven chart, and preset scenarios.",
+        "de": "Interaktive 36-Staaten-Korridorkarte, Break-Even-Kurve und Szenario-Presets."
+      },
+      "highlights": {
+        "en": ["36 states & UTs (d3-geo)", "OSRM + Haversine fallback", "10 Vitest unit specs"],
+        "de": ["36 Staaten/UTs (d3-geo)", "OSRM + Haversine-Fallback", "10 Vitest-Unit-Tests"]
+      },
       "summary": {
         "en": "Decision-support freight workbench calibrated for Indian corridors departing the Delhi NCR hub. Models upfront freight fees vs. hourly SLA breach penalties on an interactive 36-state/UT India map (<code>d3-geo</code> + TopoJSON), with a penalty breakeven curve, OSRM road routing, IATA volumetric billing, and 10 Vitest unit tests in CI.",
         "de": "Logistik-Entscheidungstool für indische Korridore ab Delhi NCR. Vergleicht Frachtkosten und erwartete SLA-Verzugsstrafen auf einer interaktiven 36-Staaten-Karte (<code>d3-geo</code> + TopoJSON) inklusive Break-Even-Kurve, OSRM-Routing, IATA-Volumengewicht und 10 Vitest-Tests."
+      },
+      "architecture": {
+        "en": [
+          "Renders clean SVG geometry from TopoJSON via d3-geo without heavy map-tile dependencies, keeping corridor zoom and risk coloring responsive.",
+          "Fetches live road distance via OSRM and drops cleanly to Haversine estimation if routing endpoints throttle or time out.",
+          "Cost, volumetric weight (IATA divisor), and breakeven calculation helpers are isolated and guarded by 10 automated Vitest specs on push."
+        ],
+        "de": [
+          "Zeichnet SVG-Karten aus TopoJSON direkt per d3-geo ohne schwere Tile-Server für schnelle Korridor-Filterung.",
+          "Nutzt OSRM für reale Straßenkilometer und fällt bei Timeouts sauber auf eine Haversine-Distanzschätzung zurück.",
+          "Kosten-, Volumengewichts- (IATA) und Break-Even-Logik sind durch 10 Vitest-Tests in GitHub Actions abgesichert."
+        ]
       }
     },
     {
       "repo": "Traffic-Risk-AI",
-      "title": "Traffic Risk Intelligence — ML Severity & Route Risk PWA",
+      "title": {
+        "en": "Traffic Risk Intelligence — ML Severity & Route Risk PWA",
+        "de": "Traffic Risk Intelligence — ML-Verkehrsrisiko-PWA"
+      },
       "tags": ["ml"],
       "stack": "JavaScript · Leaflet · FastAPI · Scikit-Learn · Docker · PWA",
       "liveUrl": "https://aryan740.github.io/Traffic-Risk-AI/",
-      "liveLabel": "Live demo",
+      "liveLabel": {
+        "en": "Live demo",
+        "de": "Live-Demo"
+      },
       "repoUrl": "https://github.com/aryan740/Traffic-Risk-AI",
       "demoGif": "https://raw.githubusercontent.com/aryan740/Traffic-Risk-AI/main/assets/traffic-risk-demo.gif",
       "demoAlt": "Traffic Risk Intelligence dashboard with live Open-Meteo weather, Leaflet route map, and 7x24 heatmap",
+      "caption": {
+        "en": "Live Open-Meteo weather auto-fill, 5-waypoint Leaflet route scan, and 7×24 risk heatmap.",
+        "de": "Live-Wetter über Open-Meteo, 5-Wegpunkte-Leaflet-Route und 7×24-Risiko-Heatmap."
+      },
+      "highlights": {
+        "en": ["Installable PWA", "Calibrated SMOTE + /explain", "Live Open-Meteo + Leaflet"],
+        "de": ["Installierbare PWA", "Kalibriertes SMOTE + /explain", "Live Open-Meteo + Leaflet"]
+      },
       "summary": {
         "en": "Installable predictive traffic telemetry PWA hosted on GitHub Pages calling a containerized FastAPI + Scikit-Learn API on Hugging Face Spaces. Features live Open-Meteo weather auto-fill, a 5-waypoint Leaflet Route Risk Analyzer, 24-hour risk curve, 7×24 weekly heatmap, and a tabbed Model Card with calibration and <code>/explain</code> support.",
-        "de": "Installierbare Traffic-Risk-PWA auf GitHub Pages mit containerisierter FastAPI- &amp; Scikit-Learn-API auf Hugging Face Spaces. Bietet Live-Wetter über Open-Meteo, einen 5-Wegpunkte-Leaflet-Routen-Analyzer, 24h-Risikokurve, 7×24-Wochen-Heatmap und eine Model Card mit Kalibrierung."
+        "de": "Installierbare Traffic-Risk-PWA auf GitHub Pages mit containerisierter FastAPI- & Scikit-Learn-API auf Hugging Face Spaces. Bietet Live-Wetter über Open-Meteo, einen 5-Wegpunkte-Leaflet-Routen-Analyzer, 24h-Risikokurve, 7×24-Wochen-Heatmap und eine Model Card mit Kalibrierung."
+      },
+      "architecture": {
+        "en": [
+          "Decoupled static PWA frontend on GitHub Pages calls a Dockerized FastAPI backend on Hugging Face Spaces with calibrated SMOTE Random Forest probabilities.",
+          "Combines Open-Meteo live weather feeds with a 5-waypoint Leaflet sampler to project route-level risk across a 24-hour curve and 7×24 matrix.",
+          "Exposes an /explain endpoint and tabbed Model Card so users inspect per-feature drivers instead of treating risk scores as a black box."
+        ],
+        "de": [
+          "Entkoppeltes PWA-Frontend auf GitHub Pages kommuniziert mit einem Docker-FastAPI-Backend auf Hugging Face Spaces (kalibrierter SMOTE Random Forest).",
+          "Verbindet Open-Meteo-Livewetter mit einem 5-Wegpunkte-Leaflet-Sampler für 24h-Risikokurven und 7×24-Heatmaps.",
+          "Ein /explain-Endpunkt und die Model Card machen Einflussfaktoren transparent nachvollziehbar."
+        ]
       }
     }
   ]
