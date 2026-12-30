@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-29T22:04:59.524Z",
+  "syncedAt": "2026-12-30T05:40:51.196Z",
   "user": {
     "login": "aryan740",
     "name": "Aryan",
@@ -11,19 +11,6 @@
   },
   "repos": [
     {
-      "name": "Portfolio",
-      "fullName": "aryan740/Portfolio",
-      "description": "",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0,
-      "homepage": "",
-      "topics": [],
-      "pushedAt": "2026-12-29T12:09:39Z",
-      "updatedAt": "2026-12-28T14:04:15Z",
-      "url": "https://github.com/aryan740/Portfolio"
-    },
-    {
       "name": "aryan740",
       "fullName": "aryan740/aryan740",
       "description": "",
@@ -32,9 +19,22 @@
       "forks": 0,
       "homepage": "",
       "topics": [],
-      "pushedAt": "2026-12-29T04:03:34Z",
+      "pushedAt": "2026-12-30T02:23:02Z",
       "updatedAt": "2026-12-12T12:11:23Z",
       "url": "https://github.com/aryan740/aryan740"
+    },
+    {
+      "name": "Portfolio",
+      "fullName": "aryan740/Portfolio",
+      "description": "",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "homepage": "",
+      "topics": [],
+      "pushedAt": "2026-12-29T22:05:00Z",
+      "updatedAt": "2026-12-28T14:04:15Z",
+      "url": "https://github.com/aryan740/Portfolio"
     },
     {
       "name": "Traffic-Risk-AI",
@@ -159,7 +159,7 @@
       "repo": "aryan740/Portfolio",
       "shortRepo": "Portfolio",
       "url": "https://github.com/aryan740/Portfolio",
-      "date": "2026-12-28T13:41:26Z",
+      "date": "2026-12-28T14:18:11Z",
       "summary": "Pushed 1 commit"
     },
     {
