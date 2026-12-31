@@ -1,15 +1,28 @@
 {
-  "syncedAt": "2026-12-31T05:42:23.066Z",
+  "syncedAt": "2026-12-31T16:09:17.743Z",
   "user": {
     "login": "aryan740",
     "name": "Aryan",
     "bio": null,
     "location": null,
     "blog": "",
-    "publicRepos": 12,
+    "publicRepos": 13,
     "followers": 0
   },
   "repos": [
+    {
+      "name": "briefready",
+      "fullName": "aryan740/briefready",
+      "description": "Evidence-backed AI project brief reviewer",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "homepage": "https://briefready-aryan740.vercel.app",
+      "topics": [],
+      "pushedAt": "2026-12-31T09:18:43Z",
+      "updatedAt": "2026-12-31T08:03:07Z",
+      "url": "https://github.com/aryan740/briefready"
+    },
     {
       "name": "aryan740",
       "fullName": "aryan740/aryan740",
@@ -19,7 +32,7 @@
       "forks": 0,
       "homepage": "",
       "topics": [],
-      "pushedAt": "2026-12-31T00:43:24Z",
+      "pushedAt": "2026-12-31T08:43:33Z",
       "updatedAt": "2026-12-12T12:11:23Z",
       "url": "https://github.com/aryan740/aryan740"
     },
@@ -32,7 +45,7 @@
       "forks": 0,
       "homepage": "",
       "topics": [],
-      "pushedAt": "2026-12-30T21:55:24Z",
+      "pushedAt": "2026-12-31T05:42:24Z",
       "updatedAt": "2026-12-28T14:04:15Z",
       "url": "https://github.com/aryan740/Portfolio"
     },
@@ -191,11 +204,11 @@
       "summary": "Pushed 1 commit"
     },
     {
-      "repo": "aryan740/React",
-      "shortRepo": "React",
-      "url": "https://github.com/aryan740/React",
-      "date": "2026-01-27T19:21:56Z",
-      "summary": "Updated JavaScript project"
+      "repo": "aryan740/briefready",
+      "shortRepo": "briefready",
+      "url": "https://github.com/aryan740/briefready",
+      "date": "2026-12-31T09:18:43Z",
+      "summary": "Updated TypeScript project"
     }
   ]
 }
