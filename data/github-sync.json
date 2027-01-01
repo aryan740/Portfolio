@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-31T16:09:17.743Z",
+  "syncedAt": "2027-01-01T01:17:43.513Z",
   "user": {
     "login": "aryan740",
     "name": "Aryan",
@@ -11,19 +11,6 @@
   },
   "repos": [
     {
-      "name": "briefready",
-      "fullName": "aryan740/briefready",
-      "description": "Evidence-backed AI project brief reviewer",
-      "language": "TypeScript",
-      "stars": 0,
-      "forks": 0,
-      "homepage": "https://briefready-aryan740.vercel.app",
-      "topics": [],
-      "pushedAt": "2026-12-31T09:18:43Z",
-      "updatedAt": "2026-12-31T08:03:07Z",
-      "url": "https://github.com/aryan740/briefready"
-    },
-    {
       "name": "aryan740",
       "fullName": "aryan740/aryan740",
       "description": "",
@@ -32,7 +19,7 @@
       "forks": 0,
       "homepage": "",
       "topics": [],
-      "pushedAt": "2026-12-31T08:43:33Z",
+      "pushedAt": "2026-12-31T17:35:40Z",
       "updatedAt": "2026-12-12T12:11:23Z",
       "url": "https://github.com/aryan740/aryan740"
     },
@@ -45,9 +32,22 @@
       "forks": 0,
       "homepage": "",
       "topics": [],
-      "pushedAt": "2026-12-31T05:42:24Z",
+      "pushedAt": "2026-12-31T16:09:18Z",
       "updatedAt": "2026-12-28T14:04:15Z",
       "url": "https://github.com/aryan740/Portfolio"
+    },
+    {
+      "name": "briefready",
+      "fullName": "aryan740/briefready",
+      "description": "Evidence-backed AI project brief reviewer",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "homepage": "https://briefready-aryan740.vercel.app",
+      "topics": [],
+      "pushedAt": "2026-12-31T09:18:43Z",
+      "updatedAt": "2026-12-31T08:03:07Z",
+      "url": "https://github.com/aryan740/briefready"
     },
     {
       "name": "Traffic-Risk-AI",
