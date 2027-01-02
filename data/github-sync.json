@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2027-01-02T05:31:21.133Z",
+  "syncedAt": "2027-01-02T15:12:59.048Z",
   "user": {
     "login": "aryan740",
     "name": "Aryan",
@@ -10,6 +10,19 @@
     "followers": 0
   },
   "repos": [
+    {
+      "name": "Portfolio",
+      "fullName": "aryan740/Portfolio",
+      "description": "",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "homepage": "",
+      "topics": [],
+      "pushedAt": "2027-01-02T05:31:22Z",
+      "updatedAt": "2026-12-28T14:04:15Z",
+      "url": "https://github.com/aryan740/Portfolio"
+    },
     {
       "name": "aryan740",
       "fullName": "aryan740/aryan740",
@@ -22,19 +35,6 @@
       "pushedAt": "2027-01-02T02:19:00Z",
       "updatedAt": "2026-12-12T12:11:23Z",
       "url": "https://github.com/aryan740/aryan740"
-    },
-    {
-      "name": "Portfolio",
-      "fullName": "aryan740/Portfolio",
-      "description": "",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0,
-      "homepage": "",
-      "topics": [],
-      "pushedAt": "2027-01-01T22:01:42Z",
-      "updatedAt": "2026-12-28T14:04:15Z",
-      "url": "https://github.com/aryan740/Portfolio"
     },
     {
       "name": "personal-placement-agent",
